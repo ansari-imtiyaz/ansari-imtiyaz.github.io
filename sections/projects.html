@@ -1,0 +1,81 @@
+<!-- ===================== PROJECTS ===================== -->
+<style>
+  .proj{margin:.9rem 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .proj>summary{cursor:pointer;list-style:none;padding:1.1rem 1.4rem;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.8rem}
+  .proj>summary::-webkit-details-marker{display:none}
+  .proj>summary::after{content:"▾";margin-left:auto;color:var(--accent)}
+  .proj[open]>summary::after{content:"▴"}
+  .proj[open]>summary{background:linear-gradient(90deg,#efeafb,#fdf1f6)}
+  .proj-body{padding:1rem 1.4rem 1.4rem}
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+  .tag{font-size:.78rem;padding:.1rem .7rem;border-radius:999px;background:var(--mint)}
+  .tag:nth-child(3n+2){background:var(--peach)} .tag:nth-child(3n){background:var(--sky)}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin:1rem 0}
+  .gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#fff;display:block}
+  .img-ph{display:grid;place-items:center;text-align:center;min-height:130px;padding:1rem;border:2px dashed var(--lavender);
+    border-radius:14px;background:rgba(255,255,255,.6);color:var(--muted);font-size:.85rem}
+  .img-ph small{word-break:break-all}
+</style>
+
+<h1><mark class="peach">Projects</mark></h1>
+<p class="hint">Click a project to see its description, images and GitHub link.</p>
+<div id="projList"></div>
+
+<script>
+(function(){
+  /* =========== EDIT YOUR PROJECTS HERE ===========
+     github: link of the repository
+     images: file names inside the folder  images/projects/              */
+  var G = "https://github.com/ansari-imtiyaz";
+  var PROJECTS = [
+    { title:"Real-Time Traffic Monitoring", tags:["Data Streaming","Python","Visualisation"],
+      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
+      github:G+"/real-time-traffic-monitoring", images:["traffic-1.png","traffic-2.png"] },
+    { title:"Fleet Revenue and Capacity Controlling", tags:["Analytics","Controlling","Dashboard"],
+      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
+      github:G+"/fleet-revenue-capacity-controlling", images:["fleet-1.png"] },
+    { title:"Market Attention & Bitcoin Price Modelling", tags:["Time Series","Modelling","Python"],
+      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
+      github:G+"/bitcoin-price-modelling", images:["bitcoin-1.png"] },
+    { title:"Human Centric AI", tags:["AI","Machine Learning"],
+      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
+      github:G+"/human-centric-ai", images:["hcai-1.png"] },
+    { title:"Life Cycle of Inventory Management", tags:["Inventory","SQL","Analysis"],
+      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
+      github:G+"/inventory-life-cycle", images:["inventory-1.png"] },
+    { title:"Hormuz Trade Analytics", tags:["Trade Data","Analytics","Visualisation"],
+      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
+      github:G+"/hormuz-trade-analytics", images:["hormuz-1.png"] },
+    { title:"Churn Prediction", tags:["Machine Learning","Classification","Scikit-Learn"],
+      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
+      github:G+"/churn-prediction", images:["churn-1.png"] }
+  ];
+
+  function mk(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; return e; }
+
+  var root = document.getElementById("projList");
+  PROJECTS.forEach(function(p){
+    var d = mk("details","proj");
+    d.appendChild(mk("summary","", p.title));
+    var body = mk("div","proj-body");
+    body.appendChild(mk("div","tags", p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")));
+    body.appendChild(mk("p","", p.desc));
+
+    var g = mk("div","gallery");
+    p.images.forEach(function(f){
+      var path = "images/projects/" + f;
+      var i = new Image(); i.src = path; i.alt = p.title; i.loading = "lazy";
+      i.onerror = function(){ i.replaceWith(mk("div","img-ph","Image placeholder<br><small>"+path+"</small>")); };
+      g.appendChild(i);
+    });
+    body.appendChild(g);
+
+    var a = mk("a","link-btn","View on GitHub ↗");
+    a.href = p.github; a.target = "_blank"; a.rel = "noopener";
+    body.appendChild(a);
+
+    d.appendChild(body);
+    root.appendChild(d);
+  });
+})();
+</script>

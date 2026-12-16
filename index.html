@@ -3,150 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Imtiyaz Ansari</title>
+<title>Imtiyaz Ansari – Data Science &amp; Analytics</title>
+<meta name="description" content="Portfolio of Imtiyaz Ansari: mathematician, data scientist and data analyst.">
+
+<!-- =====================================================================
+     SHELL: sidebar + shared look.  Every section lives in its own file:
+     sections/about.html, biodata.html, education.html, skills.html,
+     projects.html, experience.html, certificates.html
+     (each file holds that section's HTML + CSS + JavaScript)
+     ===================================================================== -->
 <style>
   :root{
     --bg:#faf7fc; --text:#4a4560; --muted:#8a85a0;
     --lavender:#d9d0f5; --pink:#fbd5e3; --peach:#fde3cf; --mint:#d3f0e3; --sky:#d0e6fa;
-    --accent:#a99be0;
+    --accent:#a99be0; --line:#e6e0f3; --shadow:0 8px 24px rgba(140,125,200,.10);
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
 
-  /* ---------- LEFT SIDEBAR ---------- */
-  .sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;padding:2rem 0;
-    background:#fff;border-right:2px solid var(--accent);display:flex;flex-direction:column}
+  /* ---------- left sidebar ---------- */
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;padding:2rem 0;background:#fff;
+    border-right:2px solid var(--accent);display:flex;flex-direction:column;z-index:10}
   .sidebar h2{padding:0 1.5rem;font-size:1.2rem}
   .sidebar .sub{padding:0 1.5rem 1.5rem;font-size:.85rem;color:var(--muted)}
-  .sidebar nav a{display:block;padding:.8rem 1.5rem;color:var(--text);text-decoration:none;
-    border-left:4px solid transparent}
+  .sidebar nav a{display:block;padding:.8rem 1.5rem;color:var(--text);text-decoration:none;border-left:4px solid transparent}
   .sidebar nav a:hover{background:#f3effb}
-  .sidebar nav a.active{background:linear-gradient(90deg,var(--lavender),#fdf1f6);
-    border-left-color:var(--accent);font-weight:600}
+  .sidebar nav a.active{background:linear-gradient(90deg,var(--lavender),#fdf1f6);border-left-color:var(--accent);font-weight:600}
   .sidebar .links{margin-top:auto;padding:0 1.5rem;display:flex;gap:1rem;font-size:.85rem}
   .sidebar .links a{color:var(--accent);text-decoration:none}
 
-  /* ---------- CONTENT ---------- */
-  main{margin-left:250px;padding:3rem 4rem}
-  .panel{display:none}
-  .panel.active{display:block}
+  /* ---------- content area ---------- */
+  main{margin-left:250px;padding:3rem 4rem;max-width:1050px}
   h1{font-size:2.6rem;line-height:1.2;margin-bottom:1rem}
-  mark{color:inherit;padding:.05em .35em;border-radius:.45em}
-  .pink{background:var(--pink)} .blue{background:var(--sky)}
-  .mint{background:var(--mint)} .peach{background:var(--peach)}
-  .eyebrow{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
-  .lead{font-size:1.2rem;max-width:34rem}
+  h2.sec{font-size:1.4rem;margin:2rem 0 .8rem}
+  p{margin-bottom:1rem}
   .hint{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+  .view{animation:fadein .4s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-  /* ---------- ABOUT ME ---------- */
-  .about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:center}
-  .photo{aspect-ratio:4/5;border-radius:28px;overflow:hidden;
-    background:linear-gradient(135deg,var(--lavender),var(--pink),var(--peach));
-    border:4px solid #fff;box-shadow:0 10px 30px rgba(140,125,200,.15)}
-  .photo img{width:100%;height:100%;object-fit:cover;display:block}
-  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
-  .chip{background:#fff;border:1px solid #e6e0f3;padding:.3rem .9rem;border-radius:999px;font-size:.9rem}
-  .btn{display:inline-block;padding:.7rem 1.5rem;border-radius:999px;text-decoration:none;
-    background:linear-gradient(90deg,#d6cbf5,#f7c8da);color:#3d3560;font-weight:600}
-  .btn.ghost{background:#fff;border:1px solid #e6e0f3}
-
-  /* ---------- CERTIFICATES ---------- */
-  .cat{margin:1rem 0;background:#fff;border:1px solid #e6e0f3;border-radius:18px;overflow:hidden;
-    box-shadow:0 8px 24px rgba(140,125,200,.08)}
-  .cat>summary{cursor:pointer;list-style:none;padding:1rem 1.4rem;font-weight:700;font-size:1.1rem;
-    display:flex;align-items:center;gap:.8rem}
-  .cat>summary::-webkit-details-marker{display:none}
-  .cat>summary::after{content:"▾";margin-left:auto;color:var(--accent)}
-  .cat[open]>summary::after{content:"▴"}
-  .count{font-weight:500;font-size:.8rem;background:#fff;padding:.1rem .7rem;border-radius:999px;color:var(--muted)}
-  .certs{padding:.4rem 1rem 1rem;display:grid;gap:.6rem}
-  .cert{background:#faf7fc;border:1px solid #ece6f7;border-radius:14px}
-  .cert>summary{cursor:pointer;list-style:none;padding:.8rem 1.1rem;font-weight:600;display:flex;gap:.6rem}
-  .cert>summary::-webkit-details-marker{display:none}
-  .cert>summary::after{content:"+";margin-left:auto;color:var(--accent);font-weight:700}
-  .cert[open]>summary::after{content:"–"}
-  .cert[open]>summary{background:linear-gradient(90deg,#efeafb,#fdf1f6);border-radius:14px 14px 0 0}
-  .cert-body{padding:.9rem 1.2rem 1.2rem}
-  .meta{color:var(--muted);font-size:.9rem;margin-bottom:.6rem}
-  .cert-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+  /* ---------- shared pieces used by sections ---------- */
+  mark{color:inherit;padding:.05em .35em;border-radius:.45em}
+  mark.pink,.pink{background:var(--pink)} mark.blue,.blue{background:var(--sky)}
+  mark.mint,.mint{background:var(--mint)} mark.peach,.peach{background:var(--peach)}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+  .chip{background:#fff;border:1px solid var(--line);padding:.3rem .9rem;border-radius:999px;font-size:.9rem}
+  .btn{display:inline-block;padding:.7rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:600;
+    background:linear-gradient(90deg,#d6cbf5,#f7c8da);color:#3d3560}
+  .btn.ghost{background:#fff;border:1px solid var(--line)}
   .link-btn{display:inline-block;padding:.45rem 1.1rem;border-radius:999px;background:var(--sky);
     color:#35506e;font-weight:600;font-size:.88rem;text-decoration:none}
   .link-btn:hover{background:var(--lavender)}
-  .pdf-frame{width:100%;height:520px;border:1px solid #e6e0f3;border-radius:12px;background:#fff}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.5rem;box-shadow:var(--shadow)}
 
   @media(max-width:800px){
     .sidebar{position:static;width:100%;border-right:0;border-bottom:2px solid var(--accent)}
     main{margin-left:0;padding:2rem 1.2rem}
-    .about{grid-template-columns:1fr}
   }
-  .issuer{display:inline-flex;align-items:center;gap:.45rem;background:var(--sky);
-  padding:.15rem .8rem .15rem .4rem;border-radius:999px;font-weight:600;color:#35506e;margin-right:.4rem}
-  .issuer img{width:20px;height:20px;border-radius:5px;background:#fff;object-fit:contain}
-  .cert>summary img.logo{width:22px;height:22px;border-radius:5px;background:#fff;object-fit:contain;flex-shrink:0}
-
-  /* ---------- EXPERIENCE ---------- */
-  .exp{margin:1rem 0;background:#fff;border:1px solid #e6e0f3;border-radius:18px;overflow:hidden;
-    box-shadow:0 8px 24px rgba(140,125,200,.08)}
-  .exp>summary{cursor:pointer;list-style:none;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem}
-  .exp>summary::-webkit-details-marker{display:none}
-  .exp>summary::after{content:"▾";margin-left:auto;color:var(--accent)}
-  .exp[open]>summary::after{content:"▴"}
-  .exp[open]>summary{background:linear-gradient(90deg,#efeafb,#fdf1f6)}
-  .exp-logo{width:42px;height:42px;border-radius:12px;background:#faf7fc;border:1px solid #ece6f7;
-    display:grid;place-items:center;flex-shrink:0;overflow:hidden;font-weight:700;color:var(--accent)}
-  .exp-logo img{width:28px;height:28px;object-fit:contain}
-  .exp-role{font-weight:700;font-size:1.05rem;line-height:1.35}
-  .exp-org{font-size:.9rem;color:var(--muted)}
-  .exp-date{display:inline-block;font-size:.78rem;background:var(--lavender);padding:.05rem .7rem;
-    border-radius:999px;margin-top:.2rem}
-  .exp-body{padding:1rem 1.6rem 1.4rem}
-  .exp-body ul{margin-left:1.1rem}
-  .exp-body li{margin-bottom:.5rem}
-
-
-    /* ---------- ABOUT ME: animated icons ---------- */
-  .pron{font-size:1.1rem;margin-bottom:.4rem}
-  .pron .say{color:var(--accent);font-weight:600;letter-spacing:.03em}
-  .roles{font-size:1.05rem;margin-bottom:1rem}
-  .mini{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1.3rem 0 .4rem}
-  .dots{font-size:1rem;line-height:1.9}
-
-  .chip{display:inline-flex;align-items:center;gap:.45rem}
-  .ic{width:22px;height:22px;flex-shrink:0;fill:none;stroke:var(--accent);stroke-width:1.8;
-    stroke-linecap:round;stroke-linejoin:round}
-  .spark{width:.55em;height:.55em;fill:#f3b5cf;vertical-align:.25em;margin-left:.15em;
-    animation:spin 7s linear infinite}
-
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes flip{0%,45%{transform:rotate(0)}55%,100%{transform:rotate(180deg)}}
-  @keyframes steam{0%{opacity:0;transform:translateY(2px)}50%{opacity:1}100%{opacity:0;transform:translateY(-3px)}}
-  @keyframes meridian{from{transform:scaleX(.2)}to{transform:scaleX(1)}}
-  @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(169,155,224,0))}
-    50%{filter:drop-shadow(0 0 4px rgba(169,155,224,.95))}}
-
-  .a-bob{animation:bob 2.4s ease-in-out infinite}
-  .a-flip{animation:flip 4s ease-in-out infinite}
-  .a-glow{animation:glow 2.2s ease-in-out infinite}
-  .hand{transform-origin:12px 13px;animation:spin 3s linear infinite}
-  .steam{animation:steam 2.2s ease-in-out infinite}
-  .steam.s2{animation-delay:1.1s}
-  .mer{transform-origin:12px 12px;animation:meridian 3s ease-in-out infinite alternate}
-
-  @media (prefers-reduced-motion:reduce){
-    .spark,.a-bob,.a-flip,.a-glow,.hand,.steam,.mer{animation:none}
-  }
-
-
 </style>
 </head>
 <body>
 
-<!-- ===== LEFT SIDEBAR ===== -->
 <aside class="sidebar">
   <h2>Imtiyaz Ansari</h2>
   <p class="sub">Data Science &amp; Analytics</p>
-  <nav>
+  <nav id="nav">
     <a href="#about">About me</a>
     <a href="#biodata">BioData</a>
     <a href="#education">Education</a>
@@ -156,171 +77,19 @@
     <a href="#certificates">Certificates</a>
   </nav>
   <div class="links">
-    <a href="https://github.com/ansari-imtiyaz" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/imtiyaz-a-3332bb190/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/ansari-imtiyaz" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/imtiyaz-a-3332bb190/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="mailto:imtiyazansari.d08@gmail.com">Email</a>
   </div>
 </aside>
 
-<main>
-
-  <!-- ===== ABOUT ME ===== -->
-  <section id="about" class="panel">
-    <div class="about">
-      <div class="photo"><img src="images/photo.jpg" alt="Imtiyaz Ansari" onerror="this.style.display='none'"></div>
-      <div>
-        <p class="eyebrow">Welcome to my corner of the internet</p>
-        <h1>Hi, I'm <mark class="pink">Imtiyaz</mark>
-          <svg class="spark" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
-        </h1>
-
-        <p class="pron">
-          <strong>Imtiyaz Ansari</strong> ·
-          <span class="say">im-TEE-yaaz an-SAH-ree</span>
-        </p>
-
-        <p class="roles">
-          <mark class="blue">Mathematician</mark> ·
-          <mark class="mint">Data Scientist</mark> ·
-          <mark class="peach">Data Analyst</mark>
-        </p>
-
-        <p class="lead">
-          Industrial Mathematics master's student in Hamburg who loves turning
-          <mark class="peach">numbers into stories</mark>, solving problems with a big smile,
-          and <mark class="pink">always learning something new</mark>.
-        </p>
-
-        <h3 class="mini">What I work with</h3>
-        <p class="dots">
-          Python · SQL · R · Pandas · Scikit-Learn · TensorFlow · PyTorch ·
-          Power BI · Tableau · Excel · AWS · Git · Statistics · Machine Learning
-        </p>
-
-        <h3 class="mini">Outside of work</h3>
-        <div class="chips">
-          <span class="chip">
-            <svg class="ic a-bob" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8M10 17h4"/></svg>
-            Athlete</span>
-          <span class="chip">
-            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M10 3h4M12 3v3"/><path class="hand" d="M12 13V9"/></svg>
-            Running</span>
-          <span class="chip">
-            <svg class="ic" viewBox="0 0 24 24"><path d="M5 11h14v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M3 11h18"/><path class="steam s1" d="M9 8c-1-1 1-2 0-3"/><path class="steam s2" d="M13 8c-1-1 1-2 0-3"/></svg>
-            Cooking</span>
-          <span class="chip">
-            <svg class="ic a-flip" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/></svg>
-            History</span>
-          <span class="chip">
-            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse class="mer" cx="12" cy="12" rx="4" ry="9"/></svg>
-            Geography</span>
-          <span class="chip">
-            <svg class="ic a-bob" viewBox="0 0 24 24"><text x="12" y="19" text-anchor="middle" font-size="19" font-family="Georgia,serif" style="fill:var(--accent);stroke:none">π</text></svg>
-            Solving maths, passionately</span>
-          <span class="chip">
-            <svg class="ic a-glow" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
-            Always learning more</span>
-        </div>
-
-        <a class="btn" href="#projects">See my projects</a>
-        <a class="btn ghost" href="mailto:imtiyazansari.d08@gmail.com">Say hello</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CERTIFICATES ===== -->
-  <section id="certificates" class="panel">
-    <h1><mark class="pink">Certificates</mark></h1>
-    <p class="hint">Open a category, then click a certificate name to see details.</p>
-    <div id="certList"></div>
-  </section>
-
-    <!-- ===== EXPERIENCE ===== -->
-  <section id="experience" class="panel">
-    <h1><mark class="blue">Experience</mark></h1>
-    <p class="hint">Click a position to see what I did.</p>
-    <div id="expList"></div>
-  </section>
-
-  <!-- NEXT SECTIONS GO HERE (BioData, Education, Skills, Projects, Experience) -->
-
-</main>
+<main><div id="view" class="view"></div></main>
 
 <script>
-  /* ---------- Show only the section chosen in the sidebar ---------- */
-  function show(){
-    var id = location.hash.slice(1);
-    if(!document.getElementById(id)) id = "about";
-    document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("active", p.id===id)});
-    document.querySelectorAll(".sidebar nav a").forEach(function(a){a.classList.toggle("active", a.getAttribute("href")==="#"+id)});
-    window.scrollTo(0,0);
-  }
-  window.addEventListener("hashchange", show);
-  show();
-
-  /* ---------- CERTIFICATES DATA ----------
-     [title, issuer, date, Coursera ID, pdf file name (in /certificates), description] */
-  var PASTEL = ["#d0e6fa","#fde3cf","#d3f0e3","#fbd5e3","#d9d0f5","#fdf0c8","#e3e8c8"];
-  var CERTS = [
-   {cat:"Data Analysis", items:[
-    ["IBM Data Analyst Professional Certificate","IBM","May 2026","7SMW9KTR9KLH","ibm-data-analyst","Full data analysis workflow: Excel, SQL and Python (Pandas, NumPy), data cleaning, visualisation and dashboards, finished with a capstone project."],
-    ["Data Analysis and Visualization Foundations","IBM","May 2026","PJFJXNT2PD76","ibm-da-viz-foundations","Foundations of data analysis: types of data, cleaning, analysing in spreadsheets and presenting results with charts and dashboards."],
-    ["Google Advanced Data Analytics Professional Certificate","Google","October 2026","GP03VOTZHGP7","google-advanced-da","Advanced analytics with Python: statistics, regression, hypothesis testing and introductory machine learning, ending with a capstone project."],
-    ["Google Data-Driven Decision Making Specialization","Google","December 2026","QZDDWXRYBHE7","google-data-driven","Using data to support business decisions: asking the right questions, choosing metrics and communicating insights clearly."],
-    ["Google Data Analysis with Python Specialization","Google","December 2026","ZECQ81HJZ1FK","google-da-python","Data analysis in Python with Pandas and NumPy: loading, cleaning, exploring and summarising datasets."],
-    ["Data Analysis and Visualization with Microsoft Excel Specialization","Logical Operations","December 2026","USJN4EZ8LGC1","excel-da-viz","Analysing and visualising data in Excel: formulas, PivotTables, charts and interactive dashboards."],
-    ["Microsoft Generative AI for Data Analysis Professional Certificate","Microsoft","October 2026","CB5KMYQSN6J7","ms-genai-da","Using generative AI tools to speed up data preparation, analysis and reporting."],
-    ["Apply R for Business Analytics Projects Specialization","EDUCBA","December 2026","V7KDZ71N2YIU","r-business-analytics","Applying R to business analytics projects: data manipulation, visualisation and statistical analysis."]
-   ]},
-   {cat:"Data Visualization and BI Tools", items:[
-    ["Microsoft Power BI Data Analyst Professional Certificate","Microsoft","April 2026","QT16K6X6EVOC","power-bi","Building reports and dashboards in Power BI: data modelling, DAX measures, visualisation and sharing insights."],
-    ["Data Visualization with Tableau Specialization","University of California, Davis","April 2026","SFEA57I1O2D9","tableau","Creating visualisations and dashboards in Tableau and telling stories with data."],
-    ["Advanced Tableau Specialization","Corporate Finance Institute","April 2026","DGLB3XI7EXOX","advanced-tableau","Advanced Tableau skills: calculated fields, LOD expressions, advanced charts and dashboard design."],
-    ["Qlik Sense for Business Intelligence Specialization","Coursera","October 2026","H505VLAWN4W7","qlik-sense","Building interactive BI apps in Qlik Sense: loading data, data models and visualisations."]
-   ]},
-   {cat:"Business, Finance and Compliance", items:[
-    ["IBM Business Analyst Professional Certificate","IBM • SkillUp","November 2026","ZG7V7N7KPW1Y","ibm-business-analyst","Core business analysis: gathering requirements, process analysis, stakeholder communication and data-driven recommendations."],
-    ["SAP Business Analyst Professional Certificate","SAP","December 2026","PWB5OFBBCBUJ","sap-business-analyst","Business analysis in an SAP environment: business processes, requirements and enterprise system concepts."],
-    ["Salesforce Sales Operations Professional Certificate","Salesforce • Pathstream","December 2026","F2G5ERG31R46","salesforce-sales-ops","Sales operations with Salesforce: CRM data, sales pipeline analysis and reporting."],
-    ["Financial Modeling and Analysis Specialization","Corporate Finance Institute","December 2026","IDP2EJFFPGB9","financial-modeling","Building financial models in Excel and analysing financial statements and forecasts."],
-    ["Anti Money Laundering and Transaction Compliance Specialization","SkillUp","December 2026","OT3NISRLA54Z","aml-compliance","Anti-money-laundering basics: transaction monitoring, compliance rules and spotting suspicious activity."],
-    ["AI for Financial Risk and Fraud Management Specialization","The Skill Valley","December 2026","U3PANB8FAY70","ai-fraud-risk","Applying AI methods to financial risk assessment and fraud detection."]
-   ]},
-   {cat:"Machine Learning and AI", items:[
-    ["IBM Machine Learning Professional Certificate","IBM","December 2026","7OW8I50IQ6OG","ibm-ml","Supervised and unsupervised machine learning, model evaluation and deep learning basics with Python."],
-    ["Apply Machine Learning for Predictive Business Analytics Specialization","EDUCBA","December 2026","D8LAVWITFS6E","ml-predictive","Using machine learning models for predictive analytics on business data."],
-    ["IBM Generative AI Engineering Professional Certificate","IBM","December 2026","X012KL2FE1NQ","ibm-genai-eng","Generative AI engineering: working with large language models, prompt design and building AI applications."],
-    ["IBM RAG and Agentic AI Professional Certificate","IBM","December 2026","HEYE9S9XZ8XV","ibm-rag-agentic","Retrieval-augmented generation and agentic AI: building LLM apps that use external data and tools."],
-    ["AI Engineering Specialization","Scrimba","December 2026","29A3PRD78F1L","ai-engineering","Hands-on AI engineering: building applications on top of modern AI models and APIs."],
-    ["AI Tooling Specialization","Pragmatic AI Labs","December 2026","RCWEPRDTPQUV","ai-tooling","Working with AI developer tools and workflows to build and ship AI-powered projects."],
-    ["Deep Learning for Healthcare Specialization","University of Illinois Urbana-Champaign","December 2026","BBO01DVNQ2FP","dl-healthcare","Deep learning methods applied to healthcare data such as clinical records and medical signals."],
-    ["Satellite Imagery, Remote Sensing & Machine Learning Specialization","Coursera","December 2026","R9P65HW04WGX","satellite-ml","Analysing satellite imagery and remote-sensing data with machine learning."]
-   ]},
-   {cat:"MLOps and LLMOps", items:[
-    ["Large Language Model Operations (LLMOps) Specialization","Duke University","December 2026","6GE8VJVEJBW5","llmops","Operating large language models in production: deployment, monitoring and managing LLM applications."],
-    ["Hands-On MLOps Fundamentals for ML Engineers Specialization","KodeKloud","December 2026","TVA9OM1G5RBF","mlops-kodekloud","Practical MLOps: pipelines, versioning, automation and deploying machine learning models."],
-    ["MLOps | Machine Learning Operations Specialization","Duke University","December 2026","V43YYAE5BFH7","mlops-duke","Taking machine learning models to production with reliable, repeatable MLOps practices."]
-   ]},
-   {cat:"Data Engineering, Databases and Cloud", items:[
-    ["IBM Relational Database Administrator with GenAI Professional Certificate","IBM","December 2026","Z6VT6U8QMF4K","ibm-rdba","Relational database administration: SQL, database design, performance and management, plus using GenAI tools."],
-    ["Microsoft Big Data Management and Analytics Professional Certificate","Microsoft","December 2026","D89ACRF07L9C","ms-big-data","Managing and analysing big data on Microsoft platforms."],
-    ["Mastering Azure Databricks for Data Engineers Specialization","Packt","December 2026","QU2Z2IURM0AA","azure-databricks","Data engineering on Azure Databricks: Spark, data pipelines and the lakehouse."],
-    ["Enterprise AI and Data Engineering with Databricks Specialization","Pragmatic AI Labs","December 2026","7XG5PTCYBUA2","enterprise-databricks","Enterprise data and AI engineering on Databricks."],
-    ["DataOps: Automation & Reliability Specialization","Coursera","December 2026","MT6AHK5QLTGO","dataops","DataOps practices: automating, testing and monitoring data pipelines for reliability."],
-    ["Analytics Engineering with dbt Specialization","Edureka","October 2026","EY3D9TY3KQYA","dbt","Analytics engineering with dbt: SQL transformations, testing and documenting data models."],
-    ["Python, Bash and SQL Essentials for Data Engineering Specialization","Duke University","December 2026","W9K8QF1RRLHG","python-bash-sql","Core data engineering tools: Python scripting, Bash on the command line and SQL."],
-    ["Data Engineering on AWS - The Complete Training Specialization","Packt","December 2026","PYVSFVSMN7XX","aws-data-eng","Building data pipelines and storage on AWS."],
-    ["Building Cloud Computing Solutions at Scale Specialization","Duke University","December 2026","KRX1R1W1H41C","cloud-computing","Designing and building scalable cloud computing solutions."]
-   ]},
-   {cat:"Cybersecurity and Programming", items:[
-    ["AI-Powered Cybersecurity Specialization","Macquarie University","December 2026","PI36RBD6DL0V","ai-cybersecurity-macquarie","Using AI techniques for cybersecurity tasks such as threat detection."],
-    ["AI for Cybersecurity Specialization","Johns Hopkins University","December 2026","53P6RBUGBK5K","ai-cybersecurity-jhu","Applying AI and machine learning to detect and respond to cyber threats."],
-    ["Rust Programming Specialization","Duke University","December 2026","9Q84GHZC21Z0","rust","Programming in Rust: memory safety, ownership and building fast, reliable programs."]
-   ]}
-  ];
-
-  /* ---------- Company logos (by website) ---------- */
-  var DOMAIN = {
+/* ---------- helpers shared by all sections ---------- */
+var PF = {
+  // company website per name -> logo
+  DOMAIN: {
     "IBM":"ibm.com","Microsoft":"microsoft.com","Google":"google.com","SAP":"sap.com",
     "Salesforce":"salesforce.com","Pathstream":"pathstream.com","SkillUp":"skillup.online",
     "Coursera":"coursera.org","EDUCBA":"educba.com","Edureka":"edureka.co","Packt":"packtpub.com",
@@ -328,119 +97,52 @@
     "Corporate Finance Institute":"corporatefinanceinstitute.com","The Skill Valley":"theskillvalley.com",
     "Pragmatic AI Labs":"paiml.com","Duke University":"duke.edu","Macquarie University":"mq.edu.au",
     "Johns Hopkins University":"jhu.edu","University of California, Davis":"ucdavis.edu",
-    "University of Illinois Urbana-Champaign":"illinois.edu"
-  };
-  function logo(name, cls){
-    var d = DOMAIN[name]; if(!d) return "";
+    "University of Illinois Urbana-Champaign":"illinois.edu",
+    "HAW Hamburg University of Applied Sciences":"haw-hamburg.de",
+    "University of Hamburg":"uni-hamburg.de","Flink":"goflink.com"
+  },
+  logo: function(name, cls){
+    var d = PF.DOMAIN[name]; if(!d) return "";
     return '<img class="'+(cls||"")+'" alt="" src="https://www.google.com/s2/favicons?domain='+d+'&sz=64" onerror="this.style.display=\'none\'">';
   }
-  function issuerHTML(text){
-    return text.split(" • ").map(function(n){
-      return '<span class="issuer">'+logo(n)+n+'</span>';
-    }).join("");
+};
+
+/* ---------- section loader ---------- */
+var VERSION = "1";            // change this number if the browser shows an old version
+var cache = {};
+
+async function showSection(id){
+  var valid = ["about","biodata","education","skills","projects","experience","certificates"];
+  if(valid.indexOf(id) < 0) id = "about";
+
+  document.querySelectorAll("#nav a").forEach(function(a){
+    a.classList.toggle("active", a.getAttribute("href") === "#"+id);
+  });
+
+  var host = document.getElementById("view");
+  try{
+    if(!cache[id]){
+      var r = await fetch("sections/"+id+".html?v="+VERSION);
+      if(!r.ok) throw new Error(r.status);
+      cache[id] = await r.text();
+    }
+    host.innerHTML = cache[id];
+    // scripts inside fetched HTML do not run by themselves, so re-create them
+    host.querySelectorAll("script").forEach(function(old){
+      var s = document.createElement("script");
+      s.textContent = old.textContent;
+      old.replaceWith(s);
+    });
+  }catch(e){
+    host.innerHTML = "<h1>Oops</h1><p>Could not load this section ("+e.message+"). " +
+      "Make sure the <code>sections</code> folder is uploaded next to <code>index.html</code>.</p>";
   }
+  host.classList.remove("view"); void host.offsetWidth; host.classList.add("view");
+  window.scrollTo(0,0);
+}
 
-  /* ---------- Build the certificates section ---------- */
-  (function(){
-    var root = document.getElementById("certList");
-    function mk(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; return e; }
-
-    CERTS.forEach(function(group, gi){
-      var cat = mk("details","cat");
-      if(gi===0) cat.open = true;
-      var sum = mk("summary","", group.cat + ' <span class="count">'+group.items.length+'</span>');
-      sum.style.background = PASTEL[gi % PASTEL.length];
-      cat.appendChild(sum);
-      var list = mk("div","certs");
-
-      group.items.forEach(function(c){
-        var title=c[0], issuer=c[1], id=c[3], desc=c[5];
-        var d = mk("details","cert");
-        d.appendChild(mk("summary","", logo(issuer.split(" • ")[0], "logo") + '<span>'+title+'</span>'));
-        var body = mk("div","cert-body");
-        body.appendChild(mk("p","meta", 'Issued by ' + issuerHTML(issuer)));
-        body.appendChild(mk("p","", desc));
-        body.appendChild(mk("div","cert-btns",
-          '<a class="link-btn" target="_blank" rel="noopener" href="https://www.coursera.org/account/accomplishments/specialization/'+id+'">View certificate ↗</a>'));
-        d.appendChild(body);
-        list.appendChild(d);
-      });
-
-      cat.appendChild(list);
-      root.appendChild(cat);
-    });
-  })();
-
-
-  /* ---------- EXPERIENCE ---------- */
-  DOMAIN["HAW Hamburg University of Applied Sciences"] = "haw-hamburg.de";
-  DOMAIN["University of Hamburg"] = "uni-hamburg.de";
-  DOMAIN["Flink"] = "goflink.com";
-
-  var EXPERIENCE = [
-    { role:"Order Management & Sales Analyst (Working Student)",
-      org:"J.F. Stanley & Co. (Auto-Pyjama®), Hamburg",
-      logoOf:"", date:"07/2024 – 03/2026",
-      points:[
-        "Checked the daily order list every morning, <mark class='peach'>prepared invoices</mark> and sent them to customers on time.",
-        "Verified customer data, payment details and delivery dates for accuracy before processing.",
-        "Ordered stock from the warehouse and kept the database updated.",
-        "Tracked returned orders, checked product quality and prepared monthly return stats.",
-        "Analysed ordering patterns, sales trends, product demand and revenue with <mark class='blue'>Python, SQL and Power BI</mark>. Found a clear <mark class='pink'>seasonal peak from October to December</mark>, highest in November.",
-        "Worked with international B2B and B2C customers on order and delivery queries.",
-        "Joined weekly meetings with stakeholders to report on sales, stock and returns, using MS Office and PowerPoint."
-      ]},
-    { role:"Scientific Assistant Data Analyst – CC4E Project (Working Student)",
-      org:"HAW Hamburg University of Applied Sciences",
-      logoOf:"HAW Hamburg University of Applied Sciences", date:"10/2023 – 05/2024",
-      points:[
-        "Cleaned and validated household energy and sensor data: checked granularity and filled gaps with <mark class='mint'>automated interpolation</mark>.",
-        "Removed outliers and frozen sensor readings using statistical methods (<mark class='blue'>IQR, quantile, gradient-based</mark>).",
-        "Built visualisations to compare raw and processed data and to track data quality.",
-        "Segmented data by weather and time conditions and calculated household energy consumption and seasonal patterns.",
-        "Compared forecasting models (<mark class='peach'>ARIMA, ARIMAX, SBM, LSTM</mark> and other neural networks) and wrote reusable Python functions."
-      ]},
-    { role:"Tutor for Data Science at Socioeconomics (Working Student)",
-      org:"University of Hamburg",
-      logoOf:"University of Hamburg", date:"10/2023 – 01/2024",
-      points:[
-        "Assisted in tutorial sessions and guided students on practical applications, problem-solving and coding exercises, giving feedback to improve their understanding.",
-        "Worked with course instructors to develop and improve <mark class='mint'>teaching materials</mark>: tutorial guides, examples and supplementary resources."
-      ]},
-    { role:"Operation & Inventory Management (Working Student)",
-      org:"Flink (Grocery Shopping)",
-      logoOf:"Flink", date:"02/2022 – 08/2023",
-      points:[
-        "Monitored daily inventory levels and supported stock analysis.",
-        "Worked with the team to resolve discrepancies in inventory records.",
-        "Prepared weekly and monthly <mark class='blue'>inventory performance reports</mark>, highlighting areas for improvement.",
-        "Coordinated with other departments to ensure timely stock replenishment.",
-        "Contributed to developing and rolling out inventory management strategies."
-      ]}
-  ];
-
-  (function(){
-    var root = document.getElementById("expList");
-    EXPERIENCE.forEach(function(x, i){
-      var d = document.createElement("details");
-      d.className = "exp";
-      if(i === 0) d.open = true;
-      var logoHTML = x.logoOf ? logo(x.logoOf) : "";
-      d.innerHTML =
-        '<summary>' +
-          '<div class="exp-logo">' + (logoHTML || x.org.charAt(0)) + '</div>' +
-          '<div><div class="exp-role">' + x.role + '</div>' +
-          '<div class="exp-org">' + x.org + '</div>' +
-          '<span class="exp-date">' + x.date + '</span></div>' +
-        '</summary>' +
-        '<div class="exp-body"><ul>' +
-          x.points.map(function(p){ return '<li>' + p + '</li>'; }).join("") +
-        '</ul></div>';
-      root.appendChild(d);
-    });
-  })();
-
-
+window.addEventListener("hashchange", function(){ showSection(location.hash.slice(1)); });
+showSection(location.hash.slice(1));
 </script>
 </body>
 </html>

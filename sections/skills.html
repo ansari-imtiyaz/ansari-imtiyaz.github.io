@@ -1,0 +1,74 @@
+<!-- ===================== SKILLS ===================== -->
+<style>
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.9rem}
+  .skill{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem .5rem;text-align:center;
+    font-size:.82rem;font-weight:500;transition:transform .25s}
+  .skill:hover{transform:translateY(-4px)}
+  .skill img,.skill .fallback{width:42px;height:42px;margin:0 auto .5rem;display:block;object-fit:contain}
+  .skill .fallback{border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--lavender);color:#5b4fa8}
+  .soft .chip:nth-child(3n+1){background:var(--pink)}
+  .soft .chip:nth-child(3n+2){background:var(--mint)}
+  .soft .chip:nth-child(3n){background:var(--sky)}
+</style>
+
+<h1><mark class="mint">Skills</mark></h1>
+<div id="skillGroups"></div>
+
+<h2 class="sec">Soft skills</h2>
+<div class="chips soft">
+  <span class="chip">Communication</span><span class="chip">Time management</span>
+  <span class="chip">Teamwork</span><span class="chip">Flexibility</span>
+  <span class="chip">Problem solving</span><span class="chip">Self-management</span>
+  <span class="chip">Humble</span><span class="chip">Quick learner</span>
+</div>
+
+<script>
+(function(){
+  /* =========== EDIT YOUR SKILLS HERE ===========
+     icon: "d:name" = devicon logo, "s:name" = simple-icons logo.
+     If a logo is missing, a coloured letter is shown instead.            */
+  var SKILLS = {
+    "Programming & Analysis": [
+      ["Python","d:python"],["R","d:r"],["SQL","d:postgresql"],["Julia","d:julia"],
+      ["NumPy","d:numpy"],["Pandas","d:pandas"],["SciPy","d:scipy"],["Matplotlib","d:matplotlib"],
+      ["Seaborn","s:seaborn"],["Scikit-Learn","d:scikitlearn"],["Statsmodels","s:statsmodels"]
+    ],
+    "Machine & Deep Learning": [
+      ["TensorFlow","d:tensorflow"],["PyTorch","d:pytorch"],["Machine Learning","s:scikitlearn"],
+      ["Deep Learning","s:keras"],["Data Mining","s:databricks"],["Predictive Analytics","s:googleanalytics"]
+    ],
+    "Databases & Cloud": [
+      ["PostgreSQL","d:postgresql"],["NoSQL","d:mongodb"],["AWS","d:amazonwebservices"],["Docker","d:docker"]
+    ],
+    "Tools & BI": [
+      ["Git","d:git"],["GitHub","d:github"],["Jupyter","d:jupyter"],["VS Code","d:vscode"],
+      ["Power BI","s:powerbi"],["Tableau","s:tableau"],["Excel","s:microsoftexcel"],
+      ["Word","s:microsoftword"],["PowerPoint","s:microsoftpowerpoint"]
+    ]
+  };
+
+  function src(spec){
+    var p = spec.split(":");
+    if(p[0] === "d") return "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/"+p[1]+"/"+p[1]+"-original.svg";
+    return "https://cdn.simpleicons.org/"+p[1];
+  }
+
+  var root = document.getElementById("skillGroups");
+  Object.keys(SKILLS).forEach(function(group){
+    var h = document.createElement("h2"); h.className = "sec"; h.textContent = group;
+    var grid = document.createElement("div"); grid.className = "skill-grid";
+    SKILLS[group].forEach(function(s){
+      var card = document.createElement("div"); card.className = "skill";
+      var img = new Image(); img.alt = s[0]; img.loading = "lazy"; img.src = src(s[1]);
+      img.onerror = function(){
+        var f = document.createElement("div"); f.className = "fallback"; f.textContent = s[0].charAt(0);
+        img.replaceWith(f);
+      };
+      card.appendChild(img);
+      card.appendChild(document.createTextNode(s[0]));
+      grid.appendChild(card);
+    });
+    root.appendChild(h); root.appendChild(grid);
+  });
+})();
+</script>

@@ -1,0 +1,122 @@
+<!-- ===================== CERTIFICATES ===================== -->
+<style>
+  .cat{margin:1rem 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .cat>summary{cursor:pointer;list-style:none;padding:1rem 1.4rem;font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:.8rem}
+  .cat>summary::-webkit-details-marker{display:none}
+  .cat>summary::after{content:"▾";margin-left:auto;color:var(--accent)}
+  .cat[open]>summary::after{content:"▴"}
+  .count{font-weight:500;font-size:.8rem;background:#fff;padding:.1rem .7rem;border-radius:999px;color:var(--muted)}
+  .certs{padding:.4rem 1rem 1rem;display:grid;gap:.6rem}
+  .cert{background:#faf7fc;border:1px solid #ece6f7;border-radius:14px}
+  .cert>summary{cursor:pointer;list-style:none;padding:.8rem 1.1rem;font-weight:600;display:flex;align-items:center;gap:.6rem}
+  .cert>summary::-webkit-details-marker{display:none}
+  .cert>summary::after{content:"+";margin-left:auto;color:var(--accent);font-weight:700}
+  .cert[open]>summary::after{content:"–"}
+  .cert[open]>summary{background:linear-gradient(90deg,#efeafb,#fdf1f6);border-radius:14px 14px 0 0}
+  .cert>summary img.logo{width:22px;height:22px;border-radius:5px;background:#fff;object-fit:contain;flex-shrink:0}
+  .cert-body{padding:.9rem 1.2rem 1.2rem}
+  .meta{color:var(--muted);font-size:.9rem;margin-bottom:.6rem}
+  .issuer{display:inline-flex;align-items:center;gap:.45rem;background:var(--sky);padding:.15rem .8rem .15rem .4rem;
+    border-radius:999px;font-weight:600;color:#35506e;margin-right:.4rem}
+  .issuer img{width:20px;height:20px;border-radius:5px;background:#fff;object-fit:contain}
+</style>
+
+<h1><mark class="pink">Certificates</mark></h1>
+<p class="hint">Open a category, then click a certificate name to see details.</p>
+<div id="certList"></div>
+
+<script>
+(function(){
+  /* =========== EDIT YOUR CERTIFICATES HERE ===========
+     each line: [ title, issuer, Coursera certificate ID, description ]      */
+  var PASTEL = ["#d0e6fa","#fde3cf","#d3f0e3","#fbd5e3","#d9d0f5","#fdf0c8","#e3e8c8"];
+  var CERTS = [
+   {cat:"Data Analysis", items:[
+    ["IBM Data Analyst Professional Certificate","IBM","7SMW9KTR9KLH","Full data analysis workflow: Excel, SQL and Python (Pandas, NumPy), data cleaning, visualisation and dashboards, finished with a capstone project."],
+    ["Data Analysis and Visualization Foundations","IBM","PJFJXNT2PD76","Foundations of data analysis: types of data, cleaning, analysing in spreadsheets and presenting results with charts and dashboards."],
+    ["Google Advanced Data Analytics Professional Certificate","Google","GP03VOTZHGP7","Advanced analytics with Python: statistics, regression, hypothesis testing and introductory machine learning, ending with a capstone project."],
+    ["Google Data-Driven Decision Making Specialization","Google","QZDDWXRYBHE7","Using data to support business decisions: asking the right questions, choosing metrics and communicating insights clearly."],
+    ["Google Data Analysis with Python Specialization","Google","ZECQ81HJZ1FK","Data analysis in Python with Pandas and NumPy: loading, cleaning, exploring and summarising datasets."],
+    ["Data Analysis and Visualization with Microsoft Excel Specialization","Logical Operations","USJN4EZ8LGC1","Analysing and visualising data in Excel: formulas, PivotTables, charts and interactive dashboards."],
+    ["Microsoft Generative AI for Data Analysis Professional Certificate","Microsoft","CB5KMYQSN6J7","Using generative AI tools to speed up data preparation, analysis and reporting."],
+    ["Apply R for Business Analytics Projects Specialization","EDUCBA","V7KDZ71N2YIU","Applying R to business analytics projects: data manipulation, visualisation and statistical analysis."]
+   ]},
+   {cat:"Data Visualization and BI Tools", items:[
+    ["Microsoft Power BI Data Analyst Professional Certificate","Microsoft","QT16K6X6EVOC","Building reports and dashboards in Power BI: data modelling, DAX measures, visualisation and sharing insights."],
+    ["Data Visualization with Tableau Specialization","University of California, Davis","SFEA57I1O2D9","Creating visualisations and dashboards in Tableau and telling stories with data."],
+    ["Advanced Tableau Specialization","Corporate Finance Institute","DGLB3XI7EXOX","Advanced Tableau skills: calculated fields, LOD expressions, advanced charts and dashboard design."],
+    ["Qlik Sense for Business Intelligence Specialization","Coursera","H505VLAWN4W7","Building interactive BI apps in Qlik Sense: loading data, data models and visualisations."]
+   ]},
+   {cat:"Business, Finance and Compliance", items:[
+    ["IBM Business Analyst Professional Certificate","IBM • SkillUp","ZG7V7N7KPW1Y","Core business analysis: gathering requirements, process analysis, stakeholder communication and data-driven recommendations."],
+    ["SAP Business Analyst Professional Certificate","SAP","PWB5OFBBCBUJ","Business analysis in an SAP environment: business processes, requirements and enterprise system concepts."],
+    ["Salesforce Sales Operations Professional Certificate","Salesforce • Pathstream","F2G5ERG31R46","Sales operations with Salesforce: CRM data, sales pipeline analysis and reporting."],
+    ["Financial Modeling and Analysis Specialization","Corporate Finance Institute","IDP2EJFFPGB9","Building financial models in Excel and analysing financial statements and forecasts."],
+    ["Anti Money Laundering and Transaction Compliance Specialization","SkillUp","OT3NISRLA54Z","Anti-money-laundering basics: transaction monitoring, compliance rules and spotting suspicious activity."],
+    ["AI for Financial Risk and Fraud Management Specialization","The Skill Valley","U3PANB8FAY70","Applying AI methods to financial risk assessment and fraud detection."]
+   ]},
+   {cat:"Machine Learning and AI", items:[
+    ["IBM Machine Learning Professional Certificate","IBM","7OW8I50IQ6OG","Supervised and unsupervised machine learning, model evaluation and deep learning basics with Python."],
+    ["Apply Machine Learning for Predictive Business Analytics Specialization","EDUCBA","D8LAVWITFS6E","Using machine learning models for predictive analytics on business data."],
+    ["IBM Generative AI Engineering Professional Certificate","IBM","X012KL2FE1NQ","Generative AI engineering: working with large language models, prompt design and building AI applications."],
+    ["IBM RAG and Agentic AI Professional Certificate","IBM","HEYE9S9XZ8XV","Retrieval-augmented generation and agentic AI: building LLM apps that use external data and tools."],
+    ["AI Engineering Specialization","Scrimba","29A3PRD78F1L","Hands-on AI engineering: building applications on top of modern AI models and APIs."],
+    ["AI Tooling Specialization","Pragmatic AI Labs","RCWEPRDTPQUV","Working with AI developer tools and workflows to build and ship AI-powered projects."],
+    ["Deep Learning for Healthcare Specialization","University of Illinois Urbana-Champaign","BBO01DVNQ2FP","Deep learning methods applied to healthcare data such as clinical records and medical signals."],
+    ["Satellite Imagery, Remote Sensing & Machine Learning Specialization","Coursera","R9P65HW04WGX","Analysing satellite imagery and remote-sensing data with machine learning."]
+   ]},
+   {cat:"MLOps and LLMOps", items:[
+    ["Large Language Model Operations (LLMOps) Specialization","Duke University","6GE8VJVEJBW5","Operating large language models in production: deployment, monitoring and managing LLM applications."],
+    ["Hands-On MLOps Fundamentals for ML Engineers Specialization","KodeKloud","TVA9OM1G5RBF","Practical MLOps: pipelines, versioning, automation and deploying machine learning models."],
+    ["MLOps | Machine Learning Operations Specialization","Duke University","V43YYAE5BFH7","Taking machine learning models to production with reliable, repeatable MLOps practices."]
+   ]},
+   {cat:"Data Engineering, Databases and Cloud", items:[
+    ["IBM Relational Database Administrator with GenAI Professional Certificate","IBM","Z6VT6U8QMF4K","Relational database administration: SQL, database design, performance and management, plus using GenAI tools."],
+    ["Microsoft Big Data Management and Analytics Professional Certificate","Microsoft","D89ACRF07L9C","Managing and analysing big data on Microsoft platforms."],
+    ["Mastering Azure Databricks for Data Engineers Specialization","Packt","QU2Z2IURM0AA","Data engineering on Azure Databricks: Spark, data pipelines and the lakehouse."],
+    ["Enterprise AI and Data Engineering with Databricks Specialization","Pragmatic AI Labs","7XG5PTCYBUA2","Enterprise data and AI engineering on Databricks."],
+    ["DataOps: Automation & Reliability Specialization","Coursera","MT6AHK5QLTGO","DataOps practices: automating, testing and monitoring data pipelines for reliability."],
+    ["Analytics Engineering with dbt Specialization","Edureka","EY3D9TY3KQYA","Analytics engineering with dbt: SQL transformations, testing and documenting data models."],
+    ["Python, Bash and SQL Essentials for Data Engineering Specialization","Duke University","W9K8QF1RRLHG","Core data engineering tools: Python scripting, Bash on the command line and SQL."],
+    ["Data Engineering on AWS - The Complete Training Specialization","Packt","PYVSFVSMN7XX","Building data pipelines and storage on AWS."],
+    ["Building Cloud Computing Solutions at Scale Specialization","Duke University","KRX1R1W1H41C","Designing and building scalable cloud computing solutions."]
+   ]},
+   {cat:"Cybersecurity and Programming", items:[
+    ["AI-Powered Cybersecurity Specialization","Macquarie University","PI36RBD6DL0V","Using AI techniques for cybersecurity tasks such as threat detection."],
+    ["AI for Cybersecurity Specialization","Johns Hopkins University","53P6RBUGBK5K","Applying AI and machine learning to detect and respond to cyber threats."],
+    ["Rust Programming Specialization","Duke University","9Q84GHZC21Z0","Programming in Rust: memory safety, ownership and building fast, reliable programs."]
+   ]}
+  ];
+
+  function mk(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; return e; }
+  function issuerHTML(text){
+    return text.split(" • ").map(function(n){ return '<span class="issuer">'+PF.logo(n)+n+'</span>'; }).join("");
+  }
+
+  var root = document.getElementById("certList");
+  CERTS.forEach(function(group, gi){
+    var cat = mk("details","cat");
+    if(gi === 0) cat.open = true;
+    var sum = mk("summary","", group.cat + ' <span class="count">'+group.items.length+'</span>');
+    sum.style.background = PASTEL[gi % PASTEL.length];
+    cat.appendChild(sum);
+
+    var list = mk("div","certs");
+    group.items.forEach(function(c){
+      var d = mk("details","cert");
+      d.appendChild(mk("summary","", PF.logo(c[1].split(" • ")[0], "logo") + '<span>'+c[0]+'</span>'));
+      var body = mk("div","cert-body");
+      body.appendChild(mk("p","meta", 'Issued by ' + issuerHTML(c[1])));
+      body.appendChild(mk("p","", c[3]));
+      body.appendChild(mk("a","link-btn","View certificate ↗"));
+      var a = body.lastChild;
+      a.href = "https://www.coursera.org/account/accomplishments/specialization/" + c[2];
+      a.target = "_blank"; a.rel = "noopener";
+      d.appendChild(body);
+      list.appendChild(d);
+    });
+    cat.appendChild(list);
+    root.appendChild(cat);
+  });
+})();
+</script>

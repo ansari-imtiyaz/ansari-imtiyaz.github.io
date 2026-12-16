@@ -1,0 +1,48 @@
+<!-- ===================== EDUCATION ===================== -->
+<style>
+  .edu{display:flex;gap:1.2rem;align-items:flex-start;max-width:44rem}
+  .edu-logo{width:60px;height:60px;border-radius:16px;background:#faf7fc;border:1px solid #ece6f7;
+    display:grid;place-items:center;flex-shrink:0;font-weight:700;color:var(--accent);font-size:1.4rem;overflow:hidden}
+  .edu-logo img{width:38px;height:38px;object-fit:contain}
+  .edu-date{display:inline-block;font-size:.8rem;background:var(--lavender);padding:.1rem .8rem;border-radius:999px;margin-bottom:.4rem}
+  .edu h3{font-size:1.2rem;line-height:1.4}
+  .edu .org{color:var(--muted);margin-bottom:.8rem}
+</style>
+
+<h1><mark class="blue">Education</mark></h1>
+
+<div class="card edu">
+  <div class="edu-logo" id="eduLogo">U</div>
+  <div>
+    <span class="edu-date">2022 – Current</span>
+    <h3>MS Industrial Mathematics <small style="font-weight:400;color:var(--muted)">(Technomathematics)</small></h3>
+    <p class="org">University of Hamburg</p>
+    <p>Studying <mark class="mint">applied mathematics</mark> for real-world industrial problems, with a focus on
+      <mark class="blue">statistics</mark>, <mark class="peach">optimisation</mark> and
+      <mark class="pink">data science</mark>.</p>
+    <div class="chips">
+      <span class="chip">Statistical Analysis</span>
+      <span class="chip">Optimization Methods</span>
+      <span class="chip">Machine Learning</span>
+      <span class="chip">Data Mining</span>
+      <span class="chip">Predictive Analytics</span>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec">Languages</h2>
+<div class="chips">
+  <span class="chip">English – Fluent</span>
+  <span class="chip">German – A2, actively improving</span>
+</div>
+
+<script>
+  (function(){
+    var l = PF.logo("University of Hamburg");
+    var box = document.getElementById("eduLogo");
+    if(l){
+      box.innerHTML = l;
+      box.querySelector("img").onerror = function(){ box.textContent = "U"; };
+    }
+  })();
+</script>

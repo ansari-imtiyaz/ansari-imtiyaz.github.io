@@ -1,0 +1,82 @@
+<!-- ===================== EXPERIENCE ===================== -->
+<style>
+  .exp{margin:1rem 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .exp>summary{cursor:pointer;list-style:none;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem}
+  .exp>summary::-webkit-details-marker{display:none}
+  .exp>summary::after{content:"▾";margin-left:auto;color:var(--accent)}
+  .exp[open]>summary::after{content:"▴"}
+  .exp[open]>summary{background:linear-gradient(90deg,#efeafb,#fdf1f6)}
+  .exp-logo{width:42px;height:42px;border-radius:12px;background:#faf7fc;border:1px solid #ece6f7;display:grid;
+    place-items:center;flex-shrink:0;overflow:hidden;font-weight:700;color:var(--accent)}
+  .exp-logo img{width:28px;height:28px;object-fit:contain}
+  .exp-role{font-weight:700;font-size:1.05rem;line-height:1.35}
+  .exp-org{font-size:.9rem;color:var(--muted)}
+  .exp-date{display:inline-block;font-size:.78rem;background:var(--lavender);padding:.05rem .7rem;border-radius:999px;margin-top:.2rem}
+  .exp-body{padding:1rem 1.6rem 1.4rem}
+  .exp-body ul{margin-left:1.1rem}
+  .exp-body li{margin-bottom:.5rem}
+</style>
+
+<h1><mark class="blue">Experience</mark></h1>
+<p class="hint">Click a position to see what I did.</p>
+<div id="expList"></div>
+
+<script>
+(function(){
+  /* =========== EDIT YOUR EXPERIENCE HERE =========== */
+  var EXPERIENCE = [
+    { role:"Order Management & Sales Analyst (Working Student)",
+      org:"J.F. Stanley & Co. (Auto-Pyjama®), Hamburg", logoOf:"", date:"07/2024 – 03/2026",
+      points:[
+        "Checked the daily order list every morning, <mark class='peach'>prepared invoices</mark> and sent them to customers on time.",
+        "Verified customer data, payment details and delivery dates for accuracy before processing.",
+        "Ordered stock from the warehouse and kept the database updated.",
+        "Tracked returned orders, checked product quality and prepared monthly return stats.",
+        "Analysed ordering patterns, sales trends, product demand and revenue with <mark class='blue'>Python, SQL and Power BI</mark>. Found a clear <mark class='pink'>seasonal peak from October to December</mark>, highest in November.",
+        "Worked with international B2B and B2C customers on order and delivery queries.",
+        "Joined weekly meetings with stakeholders to report on sales, stock and returns, using MS Office and PowerPoint."
+      ]},
+    { role:"Scientific Assistant Data Analyst – CC4E Project (Working Student)",
+      org:"HAW Hamburg University of Applied Sciences", logoOf:"HAW Hamburg University of Applied Sciences", date:"10/2023 – 05/2024",
+      points:[
+        "Cleaned and validated household energy and sensor data: checked granularity and filled gaps with <mark class='mint'>automated interpolation</mark>.",
+        "Removed outliers and frozen sensor readings using statistical methods (<mark class='blue'>IQR, quantile, gradient-based</mark>).",
+        "Built visualisations to compare raw and processed data and to track data quality.",
+        "Segmented data by weather and time conditions and calculated household energy consumption and seasonal patterns.",
+        "Compared forecasting models (<mark class='peach'>ARIMA, ARIMAX, SBM, LSTM</mark> and other neural networks) and wrote reusable Python functions."
+      ]},
+    { role:"Tutor for Data Science at Socioeconomics (Working Student)",
+      org:"University of Hamburg", logoOf:"University of Hamburg", date:"10/2023 – 01/2024",
+      points:[
+        "Assisted in tutorial sessions and guided students on practical applications, problem-solving and coding exercises, giving feedback to improve their understanding.",
+        "Worked with course instructors to develop and improve <mark class='mint'>teaching materials</mark>: tutorial guides, examples and supplementary resources."
+      ]},
+    { role:"Operation & Inventory Management (Working Student)",
+      org:"Flink (Grocery Shopping)", logoOf:"Flink", date:"02/2022 – 08/2023",
+      points:[
+        "Monitored daily inventory levels and supported stock analysis.",
+        "Worked with the team to resolve discrepancies in inventory records.",
+        "Prepared weekly and monthly <mark class='blue'>inventory performance reports</mark>, highlighting areas for improvement.",
+        "Coordinated with other departments to ensure timely stock replenishment.",
+        "Contributed to developing and rolling out inventory management strategies."
+      ]}
+  ];
+
+  var root = document.getElementById("expList");
+  EXPERIENCE.forEach(function(x, i){
+    var d = document.createElement("details");
+    d.className = "exp";
+    if(i === 0) d.open = true;
+    var logo = x.logoOf ? PF.logo(x.logoOf) : "";
+    d.innerHTML =
+      '<summary><div class="exp-logo">' + (logo || x.org.charAt(0)) + '</div>' +
+      '<div><div class="exp-role">' + x.role + '</div><div class="exp-org">' + x.org + '</div>' +
+      '<span class="exp-date">' + x.date + '</span></div></summary>' +
+      '<div class="exp-body"><ul>' + x.points.map(function(p){return '<li>'+p+'</li>';}).join("") + '</ul></div>';
+    // if the logo cannot load, show the first letter instead of an empty box
+    var im = d.querySelector(".exp-logo img");
+    if(im) im.onerror = function(){ im.parentNode.textContent = x.org.charAt(0); };
+    root.appendChild(d);
+  });
+})();
+</script>

@@ -1,0 +1,131 @@
+<!-- ===================== ABOUT ME ===================== -->
+<style>
+  .about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:center}
+  .photo{aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:4px solid #fff;
+    background:linear-gradient(135deg,var(--lavender),var(--pink),var(--peach));box-shadow:0 10px 30px rgba(140,125,200,.15)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .pron{font-size:1.1rem;margin-bottom:.4rem}
+  .pron .say{color:var(--accent);font-weight:600;letter-spacing:.03em}
+  .roles{font-size:1.05rem;margin-bottom:.8rem}
+  .lead{font-size:1.15rem;max-width:34rem;margin-bottom:.6rem}
+  .dots{margin:.4rem 0 1rem}
+  .spark{width:.55em;height:.55em;fill:#f3b5cf;vertical-align:.25em;margin-left:.15em;animation:spin 7s linear infinite}
+
+  .hobbies{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:.7rem;margin:1.2rem 0 1.4rem;max-width:34rem}
+  .hob{background:#fff;border:1px solid #ece6f7;border-radius:16px;padding:.7rem .3rem .5rem;
+    text-align:center;font-size:.8rem;font-weight:600;transition:transform .25s}
+  .hob:hover{transform:translateY(-4px)}
+  .hob svg{width:52px;height:52px;display:block;margin:0 auto .3rem}
+
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes swing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+  @keyframes run{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+  @keyframes speed{0%{opacity:0;transform:translateX(5px)}50%{opacity:1}100%{opacity:0;transform:translateX(-4px)}}
+  @keyframes steam{0%{opacity:0;transform:translateY(3px)}50%{opacity:1}100%{opacity:0;transform:translateY(-3px)}}
+  @keyframes foodbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+  @keyframes flip{0%,45%{transform:rotate(0)}55%,100%{transform:rotate(180deg)}}
+  @keyframes land{to{transform:translateX(-48px)}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg)}}
+  @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(244,185,66,0))}50%{filter:drop-shadow(0 0 5px rgba(244,185,66,.9))}}
+  @keyframes rays{0%,100%{opacity:.25}50%{opacity:1}}
+
+  .swing{transform-origin:24px 3px;animation:swing 2.4s ease-in-out infinite}
+  .runner{animation:run .6s ease-in-out infinite}
+  .speed{animation:speed 1.1s linear infinite}
+  .steam{animation:steam 2.2s ease-in-out infinite}
+  .steam.s2{animation-delay:.7s} .steam.s3{animation-delay:1.4s}
+  .food{animation:foodbob 1.6s ease-in-out infinite}
+  .flip{animation:flip 4s ease-in-out infinite}
+  .land{animation:land 6s linear infinite}
+  .float{animation:float 2.6s ease-in-out infinite}
+  .bulb{animation:glow 2.2s ease-in-out infinite}
+  .rays{animation:rays 2.2s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){
+    .spark,.swing,.runner,.speed,.steam,.food,.flip,.land,.float,.bulb,.rays{animation:none}
+  }
+  @media(max-width:800px){ .about{grid-template-columns:1fr} .photo{max-width:240px} }
+</style>
+
+<div class="about">
+  <!-- put your photo at images/photo.jpg -->
+  <div class="photo"><img src="images/photo.jpeg" alt="Imtiyaz Ansari" onerror="this.style.display='none'"></div>
+
+  <div>
+    <h1>Hi, I'm <mark class="pink">Imtiyaz</mark>
+      <svg class="spark" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
+    </h1>
+    <p class="pron"><strong>Imtiyaz Ansari</strong> · <span class="say">im-TEE-yaaz an-SAH-ree</span></p>
+    <p class="roles">
+      <mark class="blue">Mathematician</mark> ·
+      <mark class="mint">Data Scientist</mark> ·
+      <mark class="peach">Data Analyst</mark>
+    </p>
+    <p class="lead">Turning <mark class="peach">numbers into stories</mark>, and always <mark class="pink">learning something new</mark>.</p>
+    <p class="dots">Python · SQL · R · Power BI · Tableau · Machine Learning</p>
+
+    <div class="hobbies">
+      <div class="hob"><svg viewBox="0 0 48 48">
+        <g class="swing">
+          <path d="M15 3h7l5 17h-7z" fill="#f6a6c1"/><path d="M33 3h-7l-5 17h7z" fill="#a9c8f5"/>
+          <circle cx="24" cy="31" r="13" fill="#ffd76a" stroke="#f0b429" stroke-width="2"/>
+          <circle cx="24" cy="31" r="8" fill="#ffe9a0"/>
+          <path d="M24 24l2 4.3 4.7.6-3.4 3.3.8 4.7-4.1-2.2-4.1 2.2.8-4.7-3.4-3.3 4.7-.6z" fill="#f0b429"/>
+        </g></svg><span>Athlete</span></div>
+
+      <div class="hob"><svg viewBox="0 0 48 48">
+        <g class="speed" stroke="#c9bdf0" stroke-width="2.5" stroke-linecap="round">
+          <path d="M3 18h8"/><path d="M1 26h7"/><path d="M5 34h8"/></g>
+        <g class="runner" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <circle cx="31" cy="8" r="4.5" fill="#f6b48a" stroke="none"/>
+          <path d="M29 14l-6 12" stroke="#7aa7f0" stroke-width="5"/>
+          <path d="M28 17l8 4M28 17l-8 2" stroke="#f58fb0" stroke-width="3.5"/>
+          <path d="M23 26l8 6-2 10" stroke="#7fd1a6" stroke-width="4.5"/>
+          <path d="M23 26l-9 5-6-3" stroke="#f9b36a" stroke-width="4.5"/>
+          <path d="M27 43h5" stroke="#f2735f" stroke-width="4"/>
+          <path d="M6 28h5" stroke="#f2735f" stroke-width="4"/>
+        </g></svg><span>Running</span></div>
+
+      <div class="hob"><svg viewBox="0 0 48 48">
+        <path class="steam s1" d="M16 14c-2-2 2-4 0-7" stroke="#cfc5f2" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path class="steam s2" d="M24 13c-2-2 2-4 0-7" stroke="#cfc5f2" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path class="steam s3" d="M32 14c-2-2 2-4 0-7" stroke="#cfc5f2" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <g class="food"><circle cx="15" cy="23" r="5.5" fill="#f2735f"/><circle cx="24" cy="21" r="6.5" fill="#7fd1a6"/><circle cx="33" cy="23" r="5.5" fill="#ffd76a"/></g>
+        <path d="M5 26h38c0 10-8 17-19 17S5 36 5 26z" fill="#a9c8f5"/>
+        <path d="M5 26h38" stroke="#86aee6" stroke-width="2"/></svg><span>Cooking</span></div>
+
+      <div class="hob"><svg class="flip" viewBox="0 0 48 48">
+        <path d="M13 8h22c0 9-8 11-8 16s8 7 8 16H13c0-9 8-11 8-16S13 17 13 8z" fill="#e9f2fd" stroke="#a9c8f5" stroke-width="2"/>
+        <path d="M16 9h16c-1 5-5 7-8 10-3-3-7-5-8-10z" fill="#f6c768"/>
+        <path d="M17 39h14c-1-4-4-6-7-6s-6 2-7 6z" fill="#f6c768"/>
+        <rect x="9" y="3" width="30" height="5" rx="2.5" fill="#c9a27a"/>
+        <rect x="9" y="40" width="30" height="5" rx="2.5" fill="#c9a27a"/></svg><span>History</span></div>
+
+      <div class="hob"><svg viewBox="0 0 48 48">
+        <defs><clipPath id="gclip"><circle cx="24" cy="24" r="19"/></clipPath></defs>
+        <circle cx="24" cy="24" r="19" fill="#bfe3fa"/>
+        <g clip-path="url(#gclip)"><g class="land" fill="#7fd1a6">
+          <path d="M8 16c4-4 9-3 11 1s-2 7-6 8-8-1-5-9z"/><path d="M26 28c4-2 8 0 8 5s-4 8-8 6-3-9 0-11z"/>
+          <path transform="translate(48 0)" d="M8 16c4-4 9-3 11 1s-2 7-6 8-8-1-5-9z"/><path transform="translate(48 0)" d="M26 28c4-2 8 0 8 5s-4 8-8 6-3-9 0-11z"/>
+          <path transform="translate(96 0)" d="M8 16c4-4 9-3 11 1s-2 7-6 8-8-1-5-9z"/><path transform="translate(96 0)" d="M26 28c4-2 8 0 8 5s-4 8-8 6-3-9 0-11z"/>
+        </g></g>
+        <circle cx="24" cy="24" r="19" fill="none" stroke="#8fc3ee" stroke-width="2"/>
+        <path d="M14 12c3-3 7-4 11-4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/></svg><span>Geography</span></div>
+
+      <div class="hob"><svg class="float" viewBox="0 0 48 48">
+        <rect x="4" y="4" width="40" height="40" rx="12" fill="#e6defa"/>
+        <text x="24" y="33" text-anchor="middle" font-size="28" font-family="Georgia,serif" font-weight="700" fill="#7a6bd0">π</text>
+        <circle cx="38" cy="10" r="5" fill="#f6a6c1"/><path d="M38 7.5v5M35.5 10h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span>Maths</span></div>
+
+      <div class="hob"><svg viewBox="0 0 48 48">
+        <g class="rays" stroke="#f4b942" stroke-width="2.5" stroke-linecap="round">
+          <path d="M24 1v3"/><path d="M6 8l2 2"/><path d="M42 8l-2 2"/><path d="M2 22h3"/><path d="M43 22h3"/></g>
+        <path class="bulb" d="M24 7a12 12 0 0 0-7 21.7c1.3 1 2 2.4 2 4.3h10c0-1.9.7-3.3 2-4.3A12 12 0 0 0 24 7z" fill="#ffe08a" stroke="#f4b942" stroke-width="2"/>
+        <path d="M20 20l4 5 4-5" stroke="#f4b942" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="19" y="34" width="10" height="3" rx="1.5" fill="#b9c0cc"/>
+        <path d="M20 38h8v2a4 4 0 0 1-8 0z" fill="#b9c0cc"/></svg><span>Learning</span></div>
+    </div>
+
+    <a class="btn" href="#projects">See my projects</a>
+    <a class="btn ghost" href="mailto:imtiyazansari.d08@gmail.com">Say hello</a>
+  </div>
+</div>
