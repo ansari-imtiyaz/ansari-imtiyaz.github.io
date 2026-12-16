@@ -1,176 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Imtiyaz Ansari – Data Science &amp; Analytics</title>
-  <meta name="description" content="Portfolio of Imtiyaz Ansari – MS Industrial Mathematics student, data analyst and data science enthusiast.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imtiyaz Ansari</title>
+<style>
+  :root{
+    --bg:#faf7fc; --text:#4a4560; --muted:#8a85a0;
+    --lavender:#d9d0f5; --pink:#fbd5e3; --peach:#fde3cf; --mint:#d3f0e3; --sky:#d0e6fa;
+    --accent:#a99be0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+
+  /* ---------- LEFT SIDEBAR ---------- */
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;padding:2rem 0;
+    background:#fff;border-right:2px solid var(--accent);display:flex;flex-direction:column}
+  .sidebar h2{padding:0 1.5rem;font-size:1.2rem}
+  .sidebar .sub{padding:0 1.5rem 1.5rem;font-size:.85rem;color:var(--muted)}
+  .sidebar nav a{display:block;padding:.8rem 1.5rem;color:var(--text);text-decoration:none;
+    border-left:4px solid transparent}
+  .sidebar nav a:hover{background:#f3effb}
+  .sidebar nav a.active{background:linear-gradient(90deg,var(--lavender),#fdf1f6);
+    border-left-color:var(--accent);font-weight:600}
+  .sidebar .links{margin-top:auto;padding:0 1.5rem;display:flex;gap:1rem;font-size:.85rem}
+  .sidebar .links a{color:var(--accent);text-decoration:none}
+
+  /* ---------- CONTENT ---------- */
+  main{margin-left:250px;padding:3rem 4rem}
+  .panel{display:none}
+  .panel.active{display:block}
+  h1{font-size:2.6rem;line-height:1.2;margin-bottom:1rem}
+  mark{color:inherit;padding:.05em .35em;border-radius:.45em}
+  .pink{background:var(--pink)} .blue{background:var(--sky)}
+  .mint{background:var(--mint)} .peach{background:var(--peach)}
+  .eyebrow{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+  .lead{font-size:1.2rem;max-width:34rem}
+  .hint{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+
+  /* ---------- ABOUT ME ---------- */
+  .about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:center}
+  .photo{aspect-ratio:4/5;border-radius:28px;overflow:hidden;
+    background:linear-gradient(135deg,var(--lavender),var(--pink),var(--peach));
+    border:4px solid #fff;box-shadow:0 10px 30px rgba(140,125,200,.15)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
+  .chip{background:#fff;border:1px solid #e6e0f3;padding:.3rem .9rem;border-radius:999px;font-size:.9rem}
+  .btn{display:inline-block;padding:.7rem 1.5rem;border-radius:999px;text-decoration:none;
+    background:linear-gradient(90deg,#d6cbf5,#f7c8da);color:#3d3560;font-weight:600}
+  .btn.ghost{background:#fff;border:1px solid #e6e0f3}
+
+  /* ---------- CERTIFICATES ---------- */
+  .cat{margin:1rem 0;background:#fff;border:1px solid #e6e0f3;border-radius:18px;overflow:hidden;
+    box-shadow:0 8px 24px rgba(140,125,200,.08)}
+  .cat>summary{cursor:pointer;list-style:none;padding:1rem 1.4rem;font-weight:700;font-size:1.1rem;
+    display:flex;align-items:center;gap:.8rem}
+  .cat>summary::-webkit-details-marker{display:none}
+  .cat>summary::after{content:"▾";margin-left:auto;color:var(--accent)}
+  .cat[open]>summary::after{content:"▴"}
+  .count{font-weight:500;font-size:.8rem;background:#fff;padding:.1rem .7rem;border-radius:999px;color:var(--muted)}
+  .certs{padding:.4rem 1rem 1rem;display:grid;gap:.6rem}
+  .cert{background:#faf7fc;border:1px solid #ece6f7;border-radius:14px}
+  .cert>summary{cursor:pointer;list-style:none;padding:.8rem 1.1rem;font-weight:600;display:flex;gap:.6rem}
+  .cert>summary::-webkit-details-marker{display:none}
+  .cert>summary::after{content:"+";margin-left:auto;color:var(--accent);font-weight:700}
+  .cert[open]>summary::after{content:"–"}
+  .cert[open]>summary{background:linear-gradient(90deg,#efeafb,#fdf1f6);border-radius:14px 14px 0 0}
+  .cert-body{padding:.9rem 1.2rem 1.2rem}
+  .meta{color:var(--muted);font-size:.9rem;margin-bottom:.6rem}
+  .cert-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+  .link-btn{display:inline-block;padding:.45rem 1.1rem;border-radius:999px;background:var(--sky);
+    color:#35506e;font-weight:600;font-size:.88rem;text-decoration:none}
+  .link-btn:hover{background:var(--lavender)}
+  .pdf-frame{width:100%;height:520px;border:1px solid #e6e0f3;border-radius:12px;background:#fff}
+
+  @media(max-width:800px){
+    .sidebar{position:static;width:100%;border-right:0;border-bottom:2px solid var(--accent)}
+    main{margin-left:0;padding:2rem 1.2rem}
+    .about{grid-template-columns:1fr}
+  }
+</style>
 </head>
 <body>
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+<!-- ===== LEFT SIDEBAR ===== -->
+<aside class="sidebar">
+  <h2>Imtiyaz Ansari</h2>
+  <p class="sub">Data Science &amp; Analytics</p>
+  <nav>
+    <a href="#about">About me</a>
+    <a href="#biodata">BioData</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#certificates">Certificates</a>
+  </nav>
+  <div class="links">
+    <a href="https://github.com/ansari-imtiyaz" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/imtiyaz-a-3332bb190/" target="_blank">LinkedIn</a>
+    <a href="mailto:imtiyazansari.d08@gmail.com">Email</a>
+  </div>
+</aside>
 
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <h2>Imtiyaz Ansari</h2>
-      <p>Data Science &amp; Analytics</p>
-    </div>
-    <nav id="nav">
-      <a href="#about"        data-section="about">About me</a>
-      <a href="#biodata"      data-section="biodata">BioData</a>
-      <a href="#education"    data-section="education">Education</a>
-      <a href="#skills"       data-section="skills">Skills</a>
-      <a href="#projects"     data-section="projects">Projects</a>
-      <a href="#experience"   data-section="experience">Experience</a>
-      <a href="#certificates" data-section="certificates">Certificates</a>
-    </nav>
-    <div class="side-links">
-      <a href="https://github.com/ansari-imtiyaz" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/imtiyaz-a-3332bb190/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:imtiyazansari.d08@gmail.com">Email</a>
-    </div>
-  </aside>
+<main>
 
-  <main class="content">
-
-    <!-- ABOUT ME: photo left + short intro -->
-    <section id="about" class="panel">
-      <div class="about-wrap">
-        <div class="photo-frame"><img src="images/photo.jpg" alt="Imtiyaz Ansari" onerror="this.parentNode.classList.add('nophoto')"><span class="ph-text">Your photo<br><small>images/photo.jpg</small></span></div>
-        <div>
-          <p class="eyebrow">Hello, I'm</p>
-          <h1>Imtiyaz <mark class="pink">Ansari</mark></h1>
-          <p class="lead">
-            <mark class="blue">MS Industrial Mathematics</mark> student at the
-            <mark class="mint">University of Hamburg</mark> who turns data into
-            <mark class="peach">meaningful insight</mark>.
-          </p>
-          <div class="chips">
-            <span class="chip">📍 Hamburg, Germany</span>
-            <span class="chip">📊 Data Analytics</span>
-            <span class="chip">🤖 Machine Learning</span>
-          </div>
-          <div class="cta">
-            <a class="btn" href="#projects" data-go="projects">See my projects</a>
-            <a class="btn ghost" href="mailto:imtiyazansari.d08@gmail.com">Get in touch</a>
-          </div>
+  <!-- ===== ABOUT ME ===== -->
+  <section id="about" class="panel">
+    <div class="about">
+      <div class="photo"><img src="images/photo.jpg" alt="Imtiyaz Ansari" onerror="this.style.display='none'"></div>
+      <div>
+        <p class="eyebrow">Hello, I'm</p>
+        <h1>Imtiyaz <mark class="pink">Ansari</mark></h1>
+        <p class="lead"><mark class="blue">MS Industrial Mathematics</mark> student at the
+          <mark class="mint">University of Hamburg</mark> who turns data into
+          <mark class="peach">meaningful insight</mark>.</p>
+        <div class="chips">
+          <span class="chip">📍 Hamburg, Germany</span>
+          <span class="chip">📊 Data Analytics</span>
+          <span class="chip">🤖 Machine Learning</span>
         </div>
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn ghost" href="mailto:imtiyazansari.d08@gmail.com">Get in touch</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- BIODATA: detailed description -->
-    <section id="biodata" class="panel">
-      <h1>Bio<mark class="mint">Data</mark></h1>
-      <p>
-        I'm a Master's student in <mark class="blue">Industrial Mathematics (Technomathematics)</mark>
-        at the University of Hamburg. Alongside my studies I have worked as a working student
-        in <mark class="peach">sales analysis</mark>, <mark class="peach">research data analysis</mark>,
-        <mark class="peach">teaching</mark> and <mark class="peach">inventory management</mark>.
-      </p>
-      <p>
-        My focus is turning data into meaningful insight, and supporting products and projects through
-        <mark class="pink">structured documentation</mark>, <mark class="pink">training materials</mark>
-        and clear <mark class="pink">stakeholder communication</mark>.
-      </p>
-      <p>Add more about yourself here: your interests, what you are looking for, what motivates you.</p>
-      <div class="chips">
-        <span class="chip">🗣️ English – Fluent</span>
-        <span class="chip">🇩🇪 German – A2, actively improving</span>
-        <span class="chip">✉️ imtiyazansari.d08@gmail.com</span>
-      </div>
-    </section>
+  <!-- ===== CERTIFICATES ===== -->
+  <section id="certificates" class="panel">
+    <h1><mark class="pink">Certificates</mark></h1>
+    <p class="hint">Open a category, then click a certificate name to see details.</p>
+    <div id="certList"></div>
+  </section>
 
-<!-- EDUCATION -->
-    <section id="education" class="panel">
-      <h1><mark class="blue">Education</mark></h1>
-      <article class="card big">
-        <span class="date">2022 – Current</span>
-        <h3>MS Industrial Mathematics <small>(Technomathematics)</small></h3>
-        <p class="org">University of Hamburg</p>
-        <p>
-          A programme combining <mark class="mint">applied mathematics</mark>,
-          <mark class="blue">statistics</mark>, <mark class="peach">optimisation</mark> and
-          <mark class="pink">data science</mark> for real-world industrial problems.
-        </p>
-      </article>
-      <h2>Languages</h2>
-      <div class="chips">
-        <span class="chip">English – Fluent</span>
-        <span class="chip">German – A2, actively improving</span>
-      </div>
-    </section>
+  <!-- NEXT SECTIONS GO HERE (BioData, Education, Skills, Projects, Experience) -->
 
-    <!-- PROJECTS -->
-    <section id="projects" class="panel">
-      <h1><mark class="peach">Projects</mark></h1>
-      <p class="hint">Click a project to open its description, images and GitHub link.</p>
-      <div id="projectList" class="accordion"></div>
-    </section>
+</main>
 
-    <!-- SKILLS -->
-    <section id="skills" class="panel">
-      <h1><mark class="mint">Skills</mark></h1>
-      <div id="skillGroups"></div>
-    </section>
+<script>
+  /* ---------- Show only the section chosen in the sidebar ---------- */
+  function show(){
+    var id = location.hash.slice(1);
+    if(!document.getElementById(id)) id = "about";
+    document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("active", p.id===id)});
+    document.querySelectorAll(".sidebar nav a").forEach(function(a){a.classList.toggle("active", a.getAttribute("href")==="#"+id)});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="panel">
-      <h1><mark class="blue">Experience</mark></h1>
-      <div class="timeline">
-        <article class="card">
-          <span class="date">07/2024 – 03/2026</span>
-          <h3>Order Management &amp; Sales Analyst <small>(Working Student)</small></h3>
-          <p class="org">J.F. Stanley &amp; Co. (Auto-Pyjama®), Hamburg</p>
-          <ul>
-            <li>Prepared invoices, verified customer data, payments and delivery dates.</li>
-            <li>Analysed ordering patterns, sales trends and revenue with <mark class="blue">Python, SQL and Power BI</mark> – found a clear <mark class="peach">seasonal peak from October to December</mark>, highest in November.</li>
-            <li>Tracked returns, prepared monthly stats and reported in weekly stakeholder meetings.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="date">10/2023 – 05/2024</span>
-          <h3>Scientific Assistant Data Analyst <small>(CC4E Project)</small></h3>
-          <p class="org">HAW Hamburg University of Applied Sciences</p>
-          <ul>
-            <li>Cleaned and validated household energy / sensor data; filled gaps via <mark class="mint">automated interpolation</mark>.</li>
-            <li>Removed outliers with IQR, quantile and gradient-based methods.</li>
-            <li>Compared forecasting models: <mark class="blue">ARIMA, ARIMAX, SBM, LSTM</mark> and other neural networks.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="date">10/2023 – 01/2024</span>
-          <h3>Tutor for Data Science at Socioeconomics</h3>
-          <p class="org">University of Hamburg</p>
-          <ul>
-            <li>Guided students in tutorials on coding, problem-solving and practical applications.</li>
-            <li>Helped develop tutorial guides, examples and supplementary materials.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="date">02/2022 – 08/2023</span>
-          <h3>Operation &amp; Inventory Management <small>(Working Student)</small></h3>
-          <p class="org">Flink (Grocery Shopping)</p>
-          <ul>
-            <li>Monitored daily inventory, resolved record discrepancies and prepared weekly / monthly performance reports.</li>
-            <li>Coordinated stock replenishment and helped roll out inventory strategies.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
+  /* ---------- CERTIFICATES DATA ----------
+     [title, issuer, date, Coursera ID, pdf file name (in /certificates), description] */
+  var PASTEL = ["#d0e6fa","#fde3cf","#d3f0e3","#fbd5e3","#d9d0f5","#fdf0c8","#e3e8c8"];
+  var CERTS = [
+   {cat:"Data Analysis", items:[
+    ["IBM Data Analyst Professional Certificate","IBM","May 2026","7SMW9KTR9KLH","ibm-data-analyst","Full data analysis workflow: Excel, SQL and Python (Pandas, NumPy), data cleaning, visualisation and dashboards, finished with a capstone project."],
+    ["Data Analysis and Visualization Foundations","IBM","May 2026","PJFJXNT2PD76","ibm-da-viz-foundations","Foundations of data analysis: types of data, cleaning, analysing in spreadsheets and presenting results with charts and dashboards."],
+    ["Google Advanced Data Analytics Professional Certificate","Google","October 2026","GP03VOTZHGP7","google-advanced-da","Advanced analytics with Python: statistics, regression, hypothesis testing and introductory machine learning, ending with a capstone project."],
+    ["Google Data-Driven Decision Making Specialization","Google","December 2026","QZDDWXRYBHE7","google-data-driven","Using data to support business decisions: asking the right questions, choosing metrics and communicating insights clearly."],
+    ["Google Data Analysis with Python Specialization","Google","December 2026","ZECQ81HJZ1FK","google-da-python","Data analysis in Python with Pandas and NumPy: loading, cleaning, exploring and summarising datasets."],
+    ["Data Analysis and Visualization with Microsoft Excel Specialization","Logical Operations","December 2026","USJN4EZ8LGC1","excel-da-viz","Analysing and visualising data in Excel: formulas, PivotTables, charts and interactive dashboards."],
+    ["Microsoft Generative AI for Data Analysis Professional Certificate","Microsoft","October 2026","CB5KMYQSN6J7","ms-genai-da","Using generative AI tools to speed up data preparation, analysis and reporting."],
+    ["Apply R for Business Analytics Projects Specialization","EDUCBA","December 2026","V7KDZ71N2YIU","r-business-analytics","Applying R to business analytics projects: data manipulation, visualisation and statistical analysis."]
+   ]},
+   {cat:"Data Visualization and BI Tools", items:[
+    ["Microsoft Power BI Data Analyst Professional Certificate","Microsoft","April 2026","QT16K6X6EVOC","power-bi","Building reports and dashboards in Power BI: data modelling, DAX measures, visualisation and sharing insights."],
+    ["Data Visualization with Tableau Specialization","University of California, Davis","April 2026","SFEA57I1O2D9","tableau","Creating visualisations and dashboards in Tableau and telling stories with data."],
+    ["Advanced Tableau Specialization","Corporate Finance Institute","April 2026","DGLB3XI7EXOX","advanced-tableau","Advanced Tableau skills: calculated fields, LOD expressions, advanced charts and dashboard design."],
+    ["Qlik Sense for Business Intelligence Specialization","Coursera","October 2026","H505VLAWN4W7","qlik-sense","Building interactive BI apps in Qlik Sense: loading data, data models and visualisations."]
+   ]},
+   {cat:"Business, Finance and Compliance", items:[
+    ["IBM Business Analyst Professional Certificate","IBM • SkillUp","November 2026","ZG7V7N7KPW1Y","ibm-business-analyst","Core business analysis: gathering requirements, process analysis, stakeholder communication and data-driven recommendations."],
+    ["SAP Business Analyst Professional Certificate","SAP","December 2026","PWB5OFBBCBUJ","sap-business-analyst","Business analysis in an SAP environment: business processes, requirements and enterprise system concepts."],
+    ["Salesforce Sales Operations Professional Certificate","Salesforce • Pathstream","December 2026","F2G5ERG31R46","salesforce-sales-ops","Sales operations with Salesforce: CRM data, sales pipeline analysis and reporting."],
+    ["Financial Modeling and Analysis Specialization","Corporate Finance Institute","December 2026","IDP2EJFFPGB9","financial-modeling","Building financial models in Excel and analysing financial statements and forecasts."],
+    ["Anti Money Laundering and Transaction Compliance Specialization","SkillUp","December 2026","OT3NISRLA54Z","aml-compliance","Anti-money-laundering basics: transaction monitoring, compliance rules and spotting suspicious activity."],
+    ["AI for Financial Risk and Fraud Management Specialization","The Skill Valley","December 2026","U3PANB8FAY70","ai-fraud-risk","Applying AI methods to financial risk assessment and fraud detection."]
+   ]},
+   {cat:"Machine Learning and AI", items:[
+    ["IBM Machine Learning Professional Certificate","IBM","December 2026","7OW8I50IQ6OG","ibm-ml","Supervised and unsupervised machine learning, model evaluation and deep learning basics with Python."],
+    ["Apply Machine Learning for Predictive Business Analytics Specialization","EDUCBA","December 2026","D8LAVWITFS6E","ml-predictive","Using machine learning models for predictive analytics on business data."],
+    ["IBM Generative AI Engineering Professional Certificate","IBM","December 2026","X012KL2FE1NQ","ibm-genai-eng","Generative AI engineering: working with large language models, prompt design and building AI applications."],
+    ["IBM RAG and Agentic AI Professional Certificate","IBM","December 2026","HEYE9S9XZ8XV","ibm-rag-agentic","Retrieval-augmented generation and agentic AI: building LLM apps that use external data and tools."],
+    ["AI Engineering Specialization","Scrimba","December 2026","29A3PRD78F1L","ai-engineering","Hands-on AI engineering: building applications on top of modern AI models and APIs."],
+    ["AI Tooling Specialization","Pragmatic AI Labs","December 2026","RCWEPRDTPQUV","ai-tooling","Working with AI developer tools and workflows to build and ship AI-powered projects."],
+    ["Deep Learning for Healthcare Specialization","University of Illinois Urbana-Champaign","December 2026","BBO01DVNQ2FP","dl-healthcare","Deep learning methods applied to healthcare data such as clinical records and medical signals."],
+    ["Satellite Imagery, Remote Sensing & Machine Learning Specialization","Coursera","December 2026","R9P65HW04WGX","satellite-ml","Analysing satellite imagery and remote-sensing data with machine learning."]
+   ]},
+   {cat:"MLOps and LLMOps", items:[
+    ["Large Language Model Operations (LLMOps) Specialization","Duke University","December 2026","6GE8VJVEJBW5","llmops","Operating large language models in production: deployment, monitoring and managing LLM applications."],
+    ["Hands-On MLOps Fundamentals for ML Engineers Specialization","KodeKloud","December 2026","TVA9OM1G5RBF","mlops-kodekloud","Practical MLOps: pipelines, versioning, automation and deploying machine learning models."],
+    ["MLOps | Machine Learning Operations Specialization","Duke University","December 2026","V43YYAE5BFH7","mlops-duke","Taking machine learning models to production with reliable, repeatable MLOps practices."]
+   ]},
+   {cat:"Data Engineering, Databases and Cloud", items:[
+    ["IBM Relational Database Administrator with GenAI Professional Certificate","IBM","December 2026","Z6VT6U8QMF4K","ibm-rdba","Relational database administration: SQL, database design, performance and management, plus using GenAI tools."],
+    ["Microsoft Big Data Management and Analytics Professional Certificate","Microsoft","December 2026","D89ACRF07L9C","ms-big-data","Managing and analysing big data on Microsoft platforms."],
+    ["Mastering Azure Databricks for Data Engineers Specialization","Packt","December 2026","QU2Z2IURM0AA","azure-databricks","Data engineering on Azure Databricks: Spark, data pipelines and the lakehouse."],
+    ["Enterprise AI and Data Engineering with Databricks Specialization","Pragmatic AI Labs","December 2026","7XG5PTCYBUA2","enterprise-databricks","Enterprise data and AI engineering on Databricks."],
+    ["DataOps: Automation & Reliability Specialization","Coursera","December 2026","MT6AHK5QLTGO","dataops","DataOps practices: automating, testing and monitoring data pipelines for reliability."],
+    ["Analytics Engineering with dbt Specialization","Edureka","October 2026","EY3D9TY3KQYA","dbt","Analytics engineering with dbt: SQL transformations, testing and documenting data models."],
+    ["Python, Bash and SQL Essentials for Data Engineering Specialization","Duke University","December 2026","W9K8QF1RRLHG","python-bash-sql","Core data engineering tools: Python scripting, Bash on the command line and SQL."],
+    ["Data Engineering on AWS - The Complete Training Specialization","Packt","December 2026","PYVSFVSMN7XX","aws-data-eng","Building data pipelines and storage on AWS."],
+    ["Building Cloud Computing Solutions at Scale Specialization","Duke University","December 2026","KRX1R1W1H41C","cloud-computing","Designing and building scalable cloud computing solutions."]
+   ]},
+   {cat:"Cybersecurity and Programming", items:[
+    ["AI-Powered Cybersecurity Specialization","Macquarie University","December 2026","PI36RBD6DL0V","ai-cybersecurity-macquarie","Using AI techniques for cybersecurity tasks such as threat detection."],
+    ["AI for Cybersecurity Specialization","Johns Hopkins University","December 2026","53P6RBUGBK5K","ai-cybersecurity-jhu","Applying AI and machine learning to detect and respond to cyber threats."],
+    ["Rust Programming Specialization","Duke University","December 2026","9Q84GHZC21Z0","rust","Programming in Rust: memory safety, ownership and building fast, reliable programs."]
+   ]}
+  ];
 
-    <!-- CERTIFICATES -->
-    <section id="certificates" class="panel">
-      <h1><mark class="pink">Certificates</mark></h1>
-      <p class="hint">Open a category, then click a certificate name to see details.</p>
-      <div id="certGroups"></div>
-    </section>
+  /* ---------- Build the certificates section ---------- */
+  (function(){
+    var root = document.getElementById("certList");
+    function mk(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; return e; }
 
-  </main>
+    CERTS.forEach(function(group, gi){
+      var cat = mk("details","cat");
+      if(gi===0) cat.open = true;
+      var sum = mk("summary","", group.cat + ' <span class="count">'+group.items.length+'</span>');
+      sum.style.background = PASTEL[gi % PASTEL.length];
+      cat.appendChild(sum);
+      var list = mk("div","certs");
 
-  <script src="script.js"></script>
+      group.items.forEach(function(c){
+        var title=c[0], issuer=c[1], date=c[2], id=c[3], file=c[4], desc=c[5];
+        var pdf = "certificates/" + file + ".pdf";
+        var d = mk("details","cert");
+        d.appendChild(mk("summary","", title));
+        var body = mk("div","cert-body");
+        body.appendChild(mk("p","meta", 'Issued by <mark class="blue">'+issuer+'</mark> · Completed '+date));
+        body.appendChild(mk("p","", desc));
+        body.appendChild(mk("div","cert-btns",
+          '<a class="link-btn" target="_blank" rel="noopener" href="https://www.coursera.org/account/accomplishments/specialization/'+id+'">View certificate ↗</a>'+
+          '<a class="link-btn" target="_blank" href="'+pdf+'">Open PDF ↗</a>'));
+        var holder = mk("div");
+        body.appendChild(holder);
+        d.appendChild(body);
+        // load the PDF preview only the first time this certificate is opened
+        d.addEventListener("toggle", function(){
+          if(d.open && !holder.firstChild){
+            var f = mk("iframe","pdf-frame");
+            f.src = pdf + "#toolbar=0&view=FitH";
+            f.title = title;
+            holder.appendChild(f);
+          }
+        });
+        list.appendChild(d);
+      });
+
+      cat.appendChild(list);
+      root.appendChild(cat);
+    });
+  })();
+</script>
 </body>
 </html>
