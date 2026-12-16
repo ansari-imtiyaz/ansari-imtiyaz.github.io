@@ -79,6 +79,11 @@
     main{margin-left:0;padding:2rem 1.2rem}
     .about{grid-template-columns:1fr}
   }
+  .issuer{display:inline-flex;align-items:center;gap:.45rem;background:var(--sky);
+  padding:.15rem .8rem .15rem .4rem;border-radius:999px;font-weight:600;color:#35506e;margin-right:.4rem}
+  .issuer img{width:20px;height:20px;border-radius:5px;background:#fff;object-fit:contain}
+  .cert>summary img.logo{width:22px;height:22px;border-radius:5px;background:#fff;object-fit:contain;flex-shrink:0}
+
 </style>
 </head>
 <body>
@@ -210,7 +215,28 @@
    ]}
   ];
 
-/* ---------- Build the certificates section ---------- */
+  /* ---------- Company logos (by website) ---------- */
+  var DOMAIN = {
+    "IBM":"ibm.com","Microsoft":"microsoft.com","Google":"google.com","SAP":"sap.com",
+    "Salesforce":"salesforce.com","Pathstream":"pathstream.com","SkillUp":"skillup.online",
+    "Coursera":"coursera.org","EDUCBA":"educba.com","Edureka":"edureka.co","Packt":"packtpub.com",
+    "Scrimba":"scrimba.com","KodeKloud":"kodekloud.com","Logical Operations":"logicaloperations.com",
+    "Corporate Finance Institute":"corporatefinanceinstitute.com","The Skill Valley":"theskillvalley.com",
+    "Pragmatic AI Labs":"paiml.com","Duke University":"duke.edu","Macquarie University":"mq.edu.au",
+    "Johns Hopkins University":"jhu.edu","University of California, Davis":"ucdavis.edu",
+    "University of Illinois Urbana-Champaign":"illinois.edu"
+  };
+  function logo(name, cls){
+    var d = DOMAIN[name]; if(!d) return "";
+    return '<img class="'+(cls||"")+'" alt="" src="https://www.google.com/s2/favicons?domain='+d+'&sz=64" onerror="this.style.display=\'none\'">';
+  }
+  function issuerHTML(text){
+    return text.split(" • ").map(function(n){
+      return '<span class="issuer">'+logo(n)+n+'</span>';
+    }).join("");
+  }
+
+  /* ---------- Build the certificates section ---------- */
   (function(){
     var root = document.getElementById("certList");
     function mk(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; return e; }
@@ -226,9 +252,9 @@
       group.items.forEach(function(c){
         var title=c[0], issuer=c[1], id=c[3], desc=c[5];
         var d = mk("details","cert");
-        d.appendChild(mk("summary","", title));
+        d.appendChild(mk("summary","", logo(issuer.split(" • ")[0], "logo") + '<span>'+title+'</span>'));
         var body = mk("div","cert-body");
-        body.appendChild(mk("p","meta", 'Issued by <mark class="blue">'+issuer+'</mark>'));
+        body.appendChild(mk("p","meta", 'Issued by ' + issuerHTML(issuer)));
         body.appendChild(mk("p","", desc));
         body.appendChild(mk("div","cert-btns",
           '<a class="link-btn" target="_blank" rel="noopener" href="https://www.coursera.org/account/accomplishments/specialization/'+id+'">View certificate ↗</a>'));
