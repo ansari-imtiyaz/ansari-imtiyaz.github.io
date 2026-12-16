@@ -210,7 +210,7 @@
    ]}
   ];
 
-  /* ---------- Build the certificates section ---------- */
+/* ---------- Build the certificates section ---------- */
   (function(){
     var root = document.getElementById("certList");
     function mk(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; return e; }
@@ -224,28 +224,15 @@
       var list = mk("div","certs");
 
       group.items.forEach(function(c){
-        var title=c[0], issuer=c[1], date=c[2], id=c[3], file=c[4], desc=c[5];
-        var pdf = "certificates/" + file + ".pdf";
+        var title=c[0], issuer=c[1], id=c[3], desc=c[5];
         var d = mk("details","cert");
         d.appendChild(mk("summary","", title));
         var body = mk("div","cert-body");
-        body.appendChild(mk("p","meta", 'Issued by <mark class="blue">'+issuer+'</mark> · Completed '+date));
+        body.appendChild(mk("p","meta", 'Issued by <mark class="blue">'+issuer+'</mark>'));
         body.appendChild(mk("p","", desc));
         body.appendChild(mk("div","cert-btns",
-          '<a class="link-btn" target="_blank" rel="noopener" href="https://www.coursera.org/account/accomplishments/specialization/'+id+'">View certificate ↗</a>'+
-          '<a class="link-btn" target="_blank" href="'+pdf+'">Open PDF ↗</a>'));
-        var holder = mk("div");
-        body.appendChild(holder);
+          '<a class="link-btn" target="_blank" rel="noopener" href="https://www.coursera.org/account/accomplishments/specialization/'+id+'">View certificate ↗</a>'));
         d.appendChild(body);
-        // load the PDF preview only the first time this certificate is opened
-        d.addEventListener("toggle", function(){
-          if(d.open && !holder.firstChild){
-            var f = mk("iframe","pdf-frame");
-            f.src = pdf + "#toolbar=0&view=FitH";
-            f.title = title;
-            holder.appendChild(f);
-          }
-        });
         list.appendChild(d);
       });
 
@@ -253,6 +240,7 @@
       root.appendChild(cat);
     });
   })();
+
 </script>
 </body>
 </html>
