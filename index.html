@@ -26,8 +26,7 @@
     --shadow:0 8px 28px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;overflow:hidden}   /* the content area (main) does the scrolling */
-  main{scroll-behavior:smooth}
+  html{scroll-behavior:smooth}
   body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
 
   /* ---------- animated network background ---------- */
@@ -35,7 +34,7 @@
 
   /* ---------- left sidebar ---------- */
   .sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;padding:2rem 0;z-index:10;
-    background:rgba(5,10,26,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(5,10,26,.95);
     border-right:1px solid rgba(79,155,217,.45);display:flex;flex-direction:column;overflow-y:auto}
   .sidebar h2{padding:0 1.5rem;font-size:1.2rem;color:var(--head)}
   .sidebar .sub{padding:0 1.5rem 1.5rem;font-size:.85rem;color:var(--muted)}
@@ -48,27 +47,24 @@
   .sidebar .links a{color:var(--accent);text-decoration:none}
   .sidebar .links a:hover{text-decoration:underline}
 
-  /* ---------- content area (this is the part that scrolls) ---------- */
-  main{position:fixed;top:0;left:250px;right:0;bottom:0;z-index:1;overflow-y:scroll;overflow-x:hidden;
-    -webkit-overflow-scrolling:touch;padding:2.5rem 3rem}
+  /* ---------- content area: all pages one below the other ---------- */
+  main{position:relative;z-index:1;margin-left:250px;padding:2.5rem 3rem}
   h1,h2,h3{color:var(--head)}
   h1{font-size:2.6rem;line-height:1.2;margin-bottom:1rem}
   h2.sec{font-size:1.4rem;margin:2rem 0 .8rem}
   p{margin-bottom:1rem}
   .hint{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
   /* ---------- each page = one light rounded card on the dark web background ---------- */
-  .view{
+  .page{
     --text:#34495e; --muted:#5d7288; --head:#0e2237; --accent:#16729f; --accent2:#5b52c8;
     --line:rgba(14,34,55,.13); --card:rgba(255,255,255,.78); --card2:rgba(14,34,55,.06);
     --lavender:rgba(22,114,159,.14); --pink:rgba(91,82,200,.14); --peach:rgba(214,140,50,.16);
     --mint:rgba(30,160,120,.15); --sky:rgba(22,114,159,.14);
     --shadow:0 6px 18px rgba(14,34,55,.10);
-    max-width:56rem;margin:0 auto;padding:3rem 3.2rem;border-radius:26px;
-    background:#e3f6fa;color:var(--text);box-shadow:0 18px 50px rgba(0,0,0,.45);
-    animation:fadein .4s ease}
-  .view h1,.view h2.sec{text-align:center}
-  .view p,.view li{text-align:justify;hyphens:none}
-  @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    max-width:56rem;margin:0 auto 2.5rem;padding:3rem 3.2rem;border-radius:26px;scroll-margin-top:2.5rem;
+    background:#e3f6fa;color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .page h1,.page h2.sec{text-align:center}
+  .page p,.page li{text-align:justify;hyphens:none}
 
   /* ---------- shared pieces used by sections ---------- */
   mark{background:none!important;color:inherit;padding:0}   /* no highlighting */
@@ -88,8 +84,7 @@
 
   @media(max-width:800px){
     .sidebar{position:relative;width:100%;border-right:0;border-bottom:1px solid rgba(79,155,217,.45)}
-    html,body{height:auto;overflow:auto}
-    main{position:static;overflow:visible;padding:1.5rem 1rem}.view{padding:2rem 1.3rem}
+    main{margin-left:0;padding:1.5rem 1rem}.page{padding:2rem 1.3rem}
   }
 </style>
 </head>
@@ -117,7 +112,7 @@
   </div>
 </aside>
 
-<main><div id="view" class="view"></div></main>
+<main id="pages"></main>
 
 <script>
 /* ---------- helpers shared by all sections ---------- */
@@ -141,42 +136,54 @@ var PF = {
   }
 };
 
-/* ---------- section loader ---------- */
-var VERSION = "6";            // change this number if the browser shows an old version
-var cache = {};
+/* ---------- all sections are loaded one below the other ---------- */
+var VERSION = "8";            // change this number if the browser shows an old version
+var IDS = ["about","biodata","education","skills","projects","experience","certificates"];
 
-async function showSection(id){
-  var valid = ["about","biodata","education","skills","projects","experience","certificates"];
-  if(valid.indexOf(id) < 0) id = "about";
-
-  document.querySelectorAll("#nav a").forEach(function(a){
-    a.classList.toggle("active", a.getAttribute("href") === "#"+id);
-  });
-
-  var host = document.getElementById("view");
-  try{
-    if(!cache[id]){
-      var r = await fetch("sections/"+id+".html?v="+VERSION);
-      if(!r.ok) throw new Error(r.status);
-      cache[id] = await r.text();
-    }
-    host.innerHTML = cache[id];
+async function loadAll(){
+  var host = document.getElementById("pages");
+  var texts = await Promise.all(IDS.map(function(id){
+    return fetch("sections/"+id+".html?v="+VERSION).then(function(r){
+      if(!r.ok) throw new Error(id+" ("+r.status+")");
+      return r.text();
+    }).catch(function(e){
+      return "<h1>Oops</h1><p>Could not load "+e.message+". Make sure the <code>sections</code> folder is uploaded next to <code>index.html</code>.</p>";
+    });
+  }));
+  IDS.forEach(function(id, i){
+    var sec = document.createElement("section");
+    sec.className = "page"; sec.id = id;
+    sec.innerHTML = texts[i];
+    host.appendChild(sec);
     // scripts inside fetched HTML do not run by themselves, so re-create them
-    host.querySelectorAll("script").forEach(function(old){
+    sec.querySelectorAll("script").forEach(function(old){
       var s = document.createElement("script");
       s.textContent = old.textContent;
       old.replaceWith(s);
     });
-  }catch(e){
-    host.innerHTML = "<h1>Oops</h1><p>Could not load this section ("+e.message+"). " +
-      "Make sure the <code>sections</code> folder is uploaded next to <code>index.html</code>.</p>";
-  }
-  host.classList.remove("view"); void host.offsetWidth; host.classList.add("view");
-  document.querySelector("main").scrollTo(0,0); window.scrollTo(0,0);
+  });
+  if(location.hash){ var t = document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); }
+  spy();
 }
 
-window.addEventListener("hashchange", function(){ showSection(location.hash.slice(1)); });
-showSection(location.hash.slice(1));
+/* highlight the menu item of the section you are looking at */
+function spy(){
+  var line = window.innerHeight * 0.35, current = IDS[0];
+  IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top <= line) current = id;
+  });
+  if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = IDS[IDS.length-1];
+  document.querySelectorAll("#nav a").forEach(function(a){
+    a.classList.toggle("active", a.getAttribute("href") === "#"+current);
+  });
+}
+var ticking = false;
+window.addEventListener("scroll", function(){
+  if(!ticking){ ticking = true; requestAnimationFrame(function(){ spy(); ticking = false; }); }
+});
+window.addEventListener("resize", spy);
+loadAll();
 </script>
 
 <script>
@@ -189,11 +196,11 @@ showSection(location.hash.slice(1));
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function resize(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = 1;   /* keep it light: Safari scrolls smoothly when the background is cheap to draw */
     W = window.innerWidth; H = window.innerHeight;
     cv.width = W*dpr; cv.height = H*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n = Math.max(60, Math.min(150, Math.round(W*H/9500)));   /* more dots = denser web */
+    var n = Math.max(45, Math.min(90, Math.round(W*H/14000)));   /* more dots = denser web */
     nodes = [];
     for(var i=0;i<n;i++){
       var bx=(Math.random()-.5)*.25, by=(Math.random()-.5)*.25;
@@ -203,7 +210,7 @@ showSection(location.hash.slice(1));
   }
   function frame(){
     ctx.clearRect(0,0,W,H);
-    var i, j, a, b, dx, dy, d, f, sp, link = LINK;
+    var i, j, k, a, b, dx, dy, d, f, sp, link = LINK, paths = [[],[],[],[]];
     for(i=0;i<nodes.length;i++){
       a = nodes[i];
       if(!still){
@@ -222,13 +229,18 @@ showSection(location.hash.slice(1));
         a.vx += (a.bx - a.vx)*0.025; a.vy += (a.by - a.vy)*0.025;
       }
       for(j=i+1;j<nodes.length;j++){
-        b = nodes[j]; dx = a.x-b.x; dy = a.y-b.y; d = Math.sqrt(dx*dx+dy*dy);
-        if(d<link){
-          ctx.strokeStyle = "rgba(120,165,225,"+(0.42*(1-d/link))+")";
-          ctx.lineWidth = .8;
-          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        b = nodes[j]; dx = a.x-b.x; dy = a.y-b.y; d = dx*dx+dy*dy;
+        if(d < link*link){
+          k = Math.min(3, Math.floor((1 - Math.sqrt(d)/link) * 4));   /* 4 brightness steps */
+          paths[k].push(a.x, a.y, b.x, b.y);
         }
       }
+    }
+    for(k=0;k<4;k++){                       /* draw each brightness step in one go (much faster) */
+      ctx.strokeStyle = "rgba(120,165,225,"+(0.12+k*0.11)+")"; ctx.lineWidth = .8;
+      ctx.beginPath();
+      for(j=0;j<paths[k].length;j+=4){ ctx.moveTo(paths[k][j],paths[k][j+1]); ctx.lineTo(paths[k][j+2],paths[k][j+3]); }
+      ctx.stroke();
     }
     for(i=0;i<nodes.length;i++){
       a = nodes[i];
