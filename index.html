@@ -42,7 +42,8 @@
   .sidebar nav a:hover{background:rgba(79,155,217,.10)}
   .sidebar nav a.active{background:linear-gradient(90deg,rgba(79,155,217,.22),rgba(79,155,217,0));
     border-left-color:var(--accent);color:#fff;font-weight:600}
-  .sidebar .links{margin-top:auto;padding:0 1.5rem;display:flex;gap:1rem;font-size:.85rem}
+  .sidebar .touch{margin-top:auto;padding:0 1.5rem .5rem;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--head)}
+  .sidebar .links{padding:0 1.5rem;display:flex;gap:1rem;font-size:.85rem}
   .sidebar .links a{color:var(--accent);text-decoration:none}
   .sidebar .links a:hover{text-decoration:underline}
 
@@ -97,14 +98,15 @@
   <h2>Imtiyaz Ansari</h2>
   <p class="sub">Data Science &amp; Analytics</p>
   <nav id="nav">
-    <a href="#about">About me</a>
-    <a href="#biodata">BioData</a>
+    <a href="#about">Home</a>
+    <a href="#biodata">About Me</a>
     <a href="#education">Education</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
     <a href="#certificates">Certificates</a>
   </nav>
+  <div class="touch">Get in touch</div>
   <div class="links">
     <a href="https://github.com/ansari-imtiyaz" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.linkedin.com/in/imtiyaz-a-3332bb190/" target="_blank" rel="noopener">LinkedIn</a>
@@ -137,7 +139,7 @@ var PF = {
 };
 
 /* ---------- section loader ---------- */
-var VERSION = "2";            // change this number if the browser shows an old version
+var VERSION = "4";            // change this number if the browser shows an old version
 var cache = {};
 
 async function showSection(id){
