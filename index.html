@@ -26,7 +26,8 @@
     --shadow:0 8px 28px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;overflow-y:scroll}   /* page always scrollable */
+  html,body{height:100%;overflow:hidden}   /* the content area (main) does the scrolling */
+  main{scroll-behavior:smooth}
   body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
 
   /* ---------- animated network background ---------- */
@@ -47,8 +48,9 @@
   .sidebar .links a{color:var(--accent);text-decoration:none}
   .sidebar .links a:hover{text-decoration:underline}
 
-  /* ---------- content area ---------- */
-  main{position:relative;z-index:1;margin-left:250px;padding:2.5rem 3rem}
+  /* ---------- content area (this is the part that scrolls) ---------- */
+  main{position:fixed;top:0;left:250px;right:0;bottom:0;z-index:1;overflow-y:scroll;overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;padding:2.5rem 3rem}
   h1,h2,h3{color:var(--head)}
   h1{font-size:2.6rem;line-height:1.2;margin-bottom:1rem}
   h2.sec{font-size:1.4rem;margin:2rem 0 .8rem}
@@ -86,7 +88,8 @@
 
   @media(max-width:800px){
     .sidebar{position:relative;width:100%;border-right:0;border-bottom:1px solid rgba(79,155,217,.45)}
-    main{margin-left:0;padding:1.5rem 1rem}.view{padding:2rem 1.3rem}
+    html,body{height:auto;overflow:auto}
+    main{position:static;overflow:visible;padding:1.5rem 1rem}.view{padding:2rem 1.3rem}
   }
 </style>
 </head>
@@ -139,7 +142,7 @@ var PF = {
 };
 
 /* ---------- section loader ---------- */
-var VERSION = "5";            // change this number if the browser shows an old version
+var VERSION = "6";            // change this number if the browser shows an old version
 var cache = {};
 
 async function showSection(id){
@@ -169,7 +172,7 @@ async function showSection(id){
       "Make sure the <code>sections</code> folder is uploaded next to <code>index.html</code>.</p>";
   }
   host.classList.remove("view"); void host.offsetWidth; host.classList.add("view");
-  window.scrollTo(0,0);
+  document.querySelector("main").scrollTo(0,0); window.scrollTo(0,0);
 }
 
 window.addEventListener("hashchange", function(){ showSection(location.hash.slice(1)); });
