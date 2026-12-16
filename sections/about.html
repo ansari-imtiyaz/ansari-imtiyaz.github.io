@@ -8,11 +8,18 @@
   .pron .say{color:var(--accent);font-weight:600;letter-spacing:.03em}
   .roles{font-size:1.05rem;margin-bottom:.8rem}
   .lead{font-size:1.15rem;max-width:34rem;margin-bottom:.6rem}
-  .dots{margin:.4rem 0 1rem}
+  .intro{position:relative;overflow:hidden;padding:2rem 2.2rem;border-radius:20px;
+    background:rgba(10,18,40,.70);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(79,155,217,.35);
+    box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 60px rgba(79,155,217,.10)}
+  .intro::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,#4f9bd9,#7c6fe6,#34c496)}
+  .intro h1{font-size:2.3rem;margin-bottom:.4rem}
+  .intro .hob{background:rgba(255,255,255,.04)}
   .spark{width:.55em;height:.55em;fill:#c9a46a;vertical-align:.25em;margin-left:.15em;animation:spin 7s linear infinite}
 
-  .hobbies{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:.7rem;margin:1.2rem 0 1.4rem;max-width:34rem}
-  .hob{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:.7rem .3rem .5rem;
+  .hobbies{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:.7rem;margin:1.4rem 0 0}
+  .hob{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .3rem .5rem;
     text-align:center;font-size:.8rem;font-weight:600;transition:transform .25s}
   .hob:hover{transform:translateY(-4px)}
   .hob svg{width:52px;height:52px;display:block;margin:0 auto .3rem}
@@ -48,20 +55,19 @@
 
 <div class="about">
   <!-- put your photo at images/photo.jpg -->
-  <div class="photo"><img src="images/photo.jpeg" alt="Imtiyaz Ansari" onerror="this.style.display='none'"></div>
+  <div class="photo"><img src="images/photo.jpg" alt="Imtiyaz Ansari" onerror="this.style.display='none'"></div>
 
-  <div>
-    <h1>Hi, I'm <mark class="pink">Imtiyaz</mark>
+  <div class="intro">
+    <h1>Hi, I'm <mark class="pink">Imtiyaz Ansari</mark>
       <svg class="spark" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
     </h1>
-    <p class="pron"><strong>Imtiyaz Ansari</strong> · <span class="say">im-TEE-yaaz an-SAH-ree</span></p>
+    <p class="pron">Pronounced <span class="say">im-TEE-yaaz an-SAH-ree</span></p>
     <p class="roles">
       <mark class="blue">Mathematician</mark> ·
       <mark class="mint">Data Scientist</mark> ·
       <mark class="peach">Data Analyst</mark>
     </p>
-    <p class="lead">Turning <mark class="peach">numbers into stories</mark>, and always <mark class="pink">learning something new</mark>.</p>
-    <p class="dots">Python · SQL · R · Power BI · Tableau · Machine Learning</p>
+    <p class="lead">I turn <mark class="peach">messy numbers into clear stories</mark>, and I'm always chasing the next thing to <mark class="pink">learn</mark>.</p>
 
     <div class="hobbies">
       <div class="hob"><svg viewBox="0 0 48 48">
@@ -124,8 +130,5 @@
         <rect x="19" y="34" width="10" height="3" rx="1.5" fill="#b9c0cc"/>
         <path d="M20 38h8v2a4 4 0 0 1-8 0z" fill="#b9c0cc"/></svg><span>Learning</span></div>
     </div>
-
-    <a class="btn" href="#projects">See my projects</a>
-    <a class="btn ghost" href="mailto:imtiyazansari.d08@gmail.com">Say hello</a>
   </div>
 </div>
