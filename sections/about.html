@@ -1,7 +1,9 @@
-<!-- ===================== ABOUT ME ===================== -->
+<!-- ===================== HOME PAGE ===================== -->
 <style>
+  /* card centred vertically on the screen */
+  .view:has(.about){min-height:calc(100vh - 5rem);display:flex;flex-direction:column;justify-content:center}
   /* photo on the left (same frame as before), text on the right */
-  .about{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:center;margin:.5rem 0 0}
+  .about{display:grid;grid-template-columns:300px 1fr;gap:3rem;align-items:center;margin:.5rem 0 0}
   .about-text{text-align:center}
   .photo{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;
     border:4px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.45);
@@ -19,11 +21,11 @@
   @keyframes slidein{to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){ .slide span{animation:none;opacity:1;transform:none} }
   .about-text .pron,.about-text .roles,.about-text .hobby-line{text-align:center}
-  .pron{font-size:1.1rem;color:var(--muted);margin-bottom:.8rem}
+  .pron{font-size:1.25rem;color:var(--muted);margin-bottom:.8rem}
   .pron .say{color:var(--accent);font-weight:600;letter-spacing:.03em}
-  .roles{font-size:1.1rem;margin-bottom:1.2rem}
-  .lead{font-size:1.15rem;margin:0 auto 1.4rem}
-  .hobby-line{color:var(--muted);font-size:1rem}
+  .roles{font-size:1.25rem;margin-bottom:1.2rem}
+  .lead{font-size:1.3rem;line-height:1.8;margin:0 auto 1.4rem}
+  .hobby-line{color:var(--muted);font-size:1.1rem}
   .hobby-line b{display:block;color:var(--head);font-weight:600;margin-bottom:.2rem;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
 </style>
 
