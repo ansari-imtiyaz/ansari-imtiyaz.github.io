@@ -1,17 +1,17 @@
 <!-- ===================== EXPERIENCE ===================== -->
 <style>
-  .exp{margin:1rem 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .exp{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
   .exp>summary{cursor:pointer;list-style:none;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem}
   .exp>summary::-webkit-details-marker{display:none}
   .exp>summary::after{content:"▾";margin-left:auto;color:var(--accent)}
   .exp[open]>summary::after{content:"▴"}
-  .exp[open]>summary{background:linear-gradient(90deg,#efeafb,#fdf1f6)}
-  .exp-logo{width:42px;height:42px;border-radius:12px;background:#faf7fc;border:1px solid #ece6f7;display:grid;
+  .exp[open]>summary{background:linear-gradient(90deg,var(--g1),var(--g2))}
+  .exp-logo{width:42px;height:42px;border-radius:12px;background:var(--soft);border:1px solid var(--line2);display:grid;
     place-items:center;flex-shrink:0;overflow:hidden;font-weight:700;color:var(--accent)}
-  .exp-logo img{width:28px;height:28px;object-fit:contain}
+  .exp-logo img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}
   .exp-role{font-weight:700;font-size:1.05rem;line-height:1.35}
   .exp-org{font-size:.9rem;color:var(--muted)}
-  .exp-date{display:inline-block;font-size:.78rem;background:var(--lavender);padding:.05rem .7rem;border-radius:999px;margin-top:.2rem}
+  .exp-date{display:inline-block;font-size:.78rem;background:var(--lavender);padding:.05rem .7rem;border-radius:8px;margin-top:.2rem}
   .exp-body{padding:1rem 1.6rem 1.4rem}
   .exp-body ul{margin-left:1.1rem}
   .exp-body li{margin-bottom:.5rem}

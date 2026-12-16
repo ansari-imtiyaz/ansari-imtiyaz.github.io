@@ -1,23 +1,23 @@
 <!-- ===================== CERTIFICATES ===================== -->
 <style>
-  .cat{margin:1rem 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .cat{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
   .cat>summary{cursor:pointer;list-style:none;padding:1rem 1.4rem;font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:.8rem}
   .cat>summary::-webkit-details-marker{display:none}
   .cat>summary::after{content:"▾";margin-left:auto;color:var(--accent)}
   .cat[open]>summary::after{content:"▴"}
-  .count{font-weight:500;font-size:.8rem;background:#fff;padding:.1rem .7rem;border-radius:999px;color:var(--muted)}
+  .count{font-weight:500;font-size:.8rem;background:var(--card);padding:.1rem .7rem;border-radius:8px;color:var(--muted)}
   .certs{padding:.4rem 1rem 1rem;display:grid;gap:.6rem}
-  .cert{background:#faf7fc;border:1px solid #ece6f7;border-radius:14px}
+  .cert{background:var(--soft);border:1px solid var(--line2);border-radius:10px}
   .cert>summary{cursor:pointer;list-style:none;padding:.8rem 1.1rem;font-weight:600;display:flex;align-items:center;gap:.6rem}
   .cert>summary::-webkit-details-marker{display:none}
   .cert>summary::after{content:"+";margin-left:auto;color:var(--accent);font-weight:700}
   .cert[open]>summary::after{content:"–"}
-  .cert[open]>summary{background:linear-gradient(90deg,#efeafb,#fdf1f6);border-radius:14px 14px 0 0}
+  .cert[open]>summary{background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:10px 14px 0 0}
   .cert>summary img.logo{width:22px;height:22px;border-radius:5px;background:#fff;object-fit:contain;flex-shrink:0}
   .cert-body{padding:.9rem 1.2rem 1.2rem}
   .meta{color:var(--muted);font-size:.9rem;margin-bottom:.6rem}
   .issuer{display:inline-flex;align-items:center;gap:.45rem;background:var(--sky);padding:.15rem .8rem .15rem .4rem;
-    border-radius:999px;font-weight:600;color:#35506e;margin-right:.4rem}
+    border-radius:8px;font-weight:600;color:var(--accent-ink);margin-right:.4rem}
   .issuer img{width:20px;height:20px;border-radius:5px;background:#fff;object-fit:contain}
 </style>
 
@@ -29,7 +29,8 @@
 (function(){
   /* =========== EDIT YOUR CERTIFICATES HERE ===========
      each line: [ title, issuer, Coursera certificate ID, description ]      */
-  var PASTEL = ["#d0e6fa","#fde3cf","#d3f0e3","#fbd5e3","#d9d0f5","#fdf0c8","#e3e8c8"];
+  var cs = getComputedStyle(document.documentElement);
+  var PASTEL = ["--sky","--peach","--mint","--pink","--lavender","--peach","--mint"].map(function(v){return cs.getPropertyValue(v).trim();});
   var CERTS = [
    {cat:"Data Analysis", items:[
     ["IBM Data Analyst Professional Certificate","IBM","7SMW9KTR9KLH","Full data analysis workflow: Excel, SQL and Python (Pandas, NumPy), data cleaning, visualisation and dashboards, finished with a capstone project."],

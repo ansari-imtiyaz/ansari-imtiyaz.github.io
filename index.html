@@ -14,27 +14,41 @@
      ===================================================================== -->
 <style>
   :root{
-    --bg:#faf7fc; --text:#4a4560; --muted:#8a85a0;
-    --lavender:#d9d0f5; --pink:#fbd5e3; --peach:#fde3cf; --mint:#d3f0e3; --sky:#d0e6fa;
-    --accent:#a99be0; --line:#e6e0f3; --shadow:0 8px 24px rgba(140,125,200,.10);
+    --bg:#040816; --text:#c5cee0; --muted:#7d89a6; --head:#e8edf7;
+    --accent:#4f9bd9; --accent2:#7c6fe6;
+    --line:rgba(255,255,255,.09);
+    --card:rgba(14,22,44,.72); --card2:rgba(255,255,255,.04);
+    --lavender:rgba(79,155,217,.22);
+    --pink:rgba(124,111,230,.30);      /* indigo tint (class name kept) */
+    --peach:rgba(232,170,90,.24);
+    --mint:rgba(52,196,150,.22);
+    --sky:rgba(79,155,217,.28);
+    --shadow:0 8px 28px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
 
+  /* ---------- animated network background ---------- */
+  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
   /* ---------- left sidebar ---------- */
-  .sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;padding:2rem 0;background:#fff;
-    border-right:2px solid var(--accent);display:flex;flex-direction:column;z-index:10}
-  .sidebar h2{padding:0 1.5rem;font-size:1.2rem}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;padding:2rem 0;z-index:10;
+    background:rgba(5,10,26,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-right:1px solid rgba(79,155,217,.45);display:flex;flex-direction:column}
+  .sidebar h2{padding:0 1.5rem;font-size:1.2rem;color:var(--head)}
   .sidebar .sub{padding:0 1.5rem 1.5rem;font-size:.85rem;color:var(--muted)}
-  .sidebar nav a{display:block;padding:.8rem 1.5rem;color:var(--text);text-decoration:none;border-left:4px solid transparent}
-  .sidebar nav a:hover{background:#f3effb}
-  .sidebar nav a.active{background:linear-gradient(90deg,var(--lavender),#fdf1f6);border-left-color:var(--accent);font-weight:600}
+  .sidebar nav a{display:block;padding:.8rem 1.5rem;color:var(--text);text-decoration:none;border-left:3px solid transparent;transition:background .2s}
+  .sidebar nav a:hover{background:rgba(79,155,217,.10)}
+  .sidebar nav a.active{background:linear-gradient(90deg,rgba(79,155,217,.22),rgba(79,155,217,0));
+    border-left-color:var(--accent);color:#fff;font-weight:600}
   .sidebar .links{margin-top:auto;padding:0 1.5rem;display:flex;gap:1rem;font-size:.85rem}
   .sidebar .links a{color:var(--accent);text-decoration:none}
+  .sidebar .links a:hover{text-decoration:underline}
 
   /* ---------- content area ---------- */
-  main{margin-left:250px;padding:3rem 4rem;max-width:1050px}
+  main{position:relative;z-index:1;margin-left:250px;padding:3rem 4rem;max-width:1050px}
+  h1,h2,h3{color:var(--head)}
   h1{font-size:2.6rem;line-height:1.2;margin-bottom:1rem}
   h2.sec{font-size:1.4rem;margin:2rem 0 .8rem}
   p{margin-bottom:1rem}
@@ -43,26 +57,30 @@
   @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
   /* ---------- shared pieces used by sections ---------- */
-  mark{color:inherit;padding:.05em .35em;border-radius:.45em}
+  mark{color:#fff;padding:.05em .35em;border-radius:.45em}
   mark.pink,.pink{background:var(--pink)} mark.blue,.blue{background:var(--sky)}
   mark.mint,.mint{background:var(--mint)} mark.peach,.peach{background:var(--peach)}
   .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
-  .chip{background:#fff;border:1px solid var(--line);padding:.3rem .9rem;border-radius:999px;font-size:.9rem}
-  .btn{display:inline-block;padding:.7rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:600;
-    background:linear-gradient(90deg,#d6cbf5,#f7c8da);color:#3d3560}
-  .btn.ghost{background:#fff;border:1px solid var(--line)}
+  .chip{background:var(--card);border:1px solid var(--line);padding:.3rem .9rem;border-radius:999px;font-size:.9rem}
+  .btn{display:inline-block;padding:.7rem 1.5rem;border-radius:10px;text-decoration:none;font-weight:600;
+    background:linear-gradient(180deg,#1f8fd1,#1673ad);color:#fff;box-shadow:0 6px 18px rgba(31,143,209,.28);transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none;color:var(--head)}
   .link-btn{display:inline-block;padding:.45rem 1.1rem;border-radius:999px;background:var(--sky);
-    color:#35506e;font-weight:600;font-size:.88rem;text-decoration:none}
-  .link-btn:hover{background:var(--lavender)}
-  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.5rem;box-shadow:var(--shadow)}
+    color:#d6eafc;font-weight:600;font-size:.88rem;text-decoration:none}
+  .link-btn:hover{background:rgba(79,155,217,.45)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.5rem;box-shadow:var(--shadow)}
+  code{background:var(--card2);padding:0 .3em;border-radius:4px}
 
   @media(max-width:800px){
-    .sidebar{position:static;width:100%;border-right:0;border-bottom:2px solid var(--accent)}
+    .sidebar{position:relative;width:100%;border-right:0;border-bottom:1px solid rgba(79,155,217,.45)}
     main{margin-left:0;padding:2rem 1.2rem}
   }
 </style>
 </head>
 <body>
+
+<canvas id="bg"></canvas>
 
 <aside class="sidebar">
   <h2>Imtiyaz Ansari</h2>
@@ -143,6 +161,61 @@ async function showSection(id){
 
 window.addEventListener("hashchange", function(){ showSection(location.hash.slice(1)); });
 showSection(location.hash.slice(1));
+</script>
+
+<script>
+/* ---------- animated network background (no libraries) ---------- */
+(function(){
+  var cv = document.getElementById("bg"), ctx = cv.getContext("2d");
+  var W, H, dpr, nodes = [], mouse = {x:-999,y:-999};
+  var COLORS = ["79,155,217","124,111,230","140,180,230","200,210,230"];
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.max(40, Math.min(110, Math.round(W*H/16000)));
+    nodes = [];
+    for(var i=0;i<n;i++){
+      nodes.push({x:Math.random()*W, y:Math.random()*H,
+        vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+        r:Math.random()*1.8+.8, c:COLORS[Math.floor(Math.random()*COLORS.length)]});
+    }
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    var i, j, a, b, dx, dy, d, link = 150;
+    for(i=0;i<nodes.length;i++){
+      a = nodes[i];
+      if(!still){
+        a.x += a.vx; a.y += a.vy;
+        if(a.x<0||a.x>W) a.vx*=-1;
+        if(a.y<0||a.y>H) a.vy*=-1;
+        dx = a.x-mouse.x; dy = a.y-mouse.y; d = dx*dx+dy*dy;
+        if(d<14000){ a.x += dx*.002; a.y += dy*.002; }
+      }
+      for(j=i+1;j<nodes.length;j++){
+        b = nodes[j]; dx = a.x-b.x; dy = a.y-b.y; d = Math.sqrt(dx*dx+dy*dy);
+        if(d<link){
+          ctx.strokeStyle = "rgba(120,160,220,"+(0.22*(1-d/link))+")";
+          ctx.lineWidth = .7;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+    }
+    for(i=0;i<nodes.length;i++){
+      a = nodes[i];
+      ctx.fillStyle = "rgba("+a.c+",.85)";
+      ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,6.2832); ctx.fill();
+    }
+    if(!still) requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize", function(){ resize(); if(still) frame(); });
+  window.addEventListener("mousemove", function(e){ mouse.x = e.clientX; mouse.y = e.clientY; });
+  resize(); frame();
+})();
 </script>
 </body>
 </html>
