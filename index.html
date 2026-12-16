@@ -1,20 +1,176 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> Imtiyaz Ansari – Portfolio</title>
+  <title>Imtiyaz Ansari – Data Science &amp; Analytics</title>
+  <meta name="description" content="Portfolio of Imtiyaz Ansari – MS Industrial Mathematics student, data analyst and data science enthusiast.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Imtiyaz Ansari</h1>
-  <p>Data Analyst · Data Scientist based in Berlin.</p>
-  <h2>Projects</h2>
-  <ul>
-    <li><a href="https://github.com/ansari-imtiyaz/ansari-imtiyaz">Project One</a> – short description</li>
-  </ul>
-  <h2>Contact</h2>
-  <p>imtiyazansari.d08@gmail.com</p>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>Imtiyaz Ansari</h2>
+      <p>Data Science &amp; Analytics</p>
+    </div>
+    <nav id="nav">
+      <a href="#about"        data-section="about">About me</a>
+      <a href="#biodata"      data-section="biodata">BioData</a>
+      <a href="#education"    data-section="education">Education</a>
+      <a href="#skills"       data-section="skills">Skills</a>
+      <a href="#projects"     data-section="projects">Projects</a>
+      <a href="#experience"   data-section="experience">Experience</a>
+      <a href="#certificates" data-section="certificates">Certificates</a>
+    </nav>
+    <div class="side-links">
+      <a href="https://github.com/ansari-imtiyaz" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/imtiyaz-a-3332bb190/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:imtiyazansari.d08@gmail.com">Email</a>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <!-- ABOUT ME: photo left + short intro -->
+    <section id="about" class="panel">
+      <div class="about-wrap">
+        <div class="photo-frame"><img src="images/photo.jpg" alt="Imtiyaz Ansari" onerror="this.parentNode.classList.add('nophoto')"><span class="ph-text">Your photo<br><small>images/photo.jpg</small></span></div>
+        <div>
+          <p class="eyebrow">Hello, I'm</p>
+          <h1>Imtiyaz <mark class="pink">Ansari</mark></h1>
+          <p class="lead">
+            <mark class="blue">MS Industrial Mathematics</mark> student at the
+            <mark class="mint">University of Hamburg</mark> who turns data into
+            <mark class="peach">meaningful insight</mark>.
+          </p>
+          <div class="chips">
+            <span class="chip">📍 Hamburg, Germany</span>
+            <span class="chip">📊 Data Analytics</span>
+            <span class="chip">🤖 Machine Learning</span>
+          </div>
+          <div class="cta">
+            <a class="btn" href="#projects" data-go="projects">See my projects</a>
+            <a class="btn ghost" href="mailto:imtiyazansari.d08@gmail.com">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIODATA: detailed description -->
+    <section id="biodata" class="panel">
+      <h1>Bio<mark class="mint">Data</mark></h1>
+      <p>
+        I'm a Master's student in <mark class="blue">Industrial Mathematics (Technomathematics)</mark>
+        at the University of Hamburg. Alongside my studies I have worked as a working student
+        in <mark class="peach">sales analysis</mark>, <mark class="peach">research data analysis</mark>,
+        <mark class="peach">teaching</mark> and <mark class="peach">inventory management</mark>.
+      </p>
+      <p>
+        My focus is turning data into meaningful insight, and supporting products and projects through
+        <mark class="pink">structured documentation</mark>, <mark class="pink">training materials</mark>
+        and clear <mark class="pink">stakeholder communication</mark>.
+      </p>
+      <p>Add more about yourself here: your interests, what you are looking for, what motivates you.</p>
+      <div class="chips">
+        <span class="chip">🗣️ English – Fluent</span>
+        <span class="chip">🇩🇪 German – A2, actively improving</span>
+        <span class="chip">✉️ imtiyazansari.d08@gmail.com</span>
+      </div>
+    </section>
+
+<!-- EDUCATION -->
+    <section id="education" class="panel">
+      <h1><mark class="blue">Education</mark></h1>
+      <article class="card big">
+        <span class="date">2022 – Current</span>
+        <h3>MS Industrial Mathematics <small>(Technomathematics)</small></h3>
+        <p class="org">University of Hamburg</p>
+        <p>
+          A programme combining <mark class="mint">applied mathematics</mark>,
+          <mark class="blue">statistics</mark>, <mark class="peach">optimisation</mark> and
+          <mark class="pink">data science</mark> for real-world industrial problems.
+        </p>
+      </article>
+      <h2>Languages</h2>
+      <div class="chips">
+        <span class="chip">English – Fluent</span>
+        <span class="chip">German – A2, actively improving</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="panel">
+      <h1><mark class="peach">Projects</mark></h1>
+      <p class="hint">Click a project to open its description, images and GitHub link.</p>
+      <div id="projectList" class="accordion"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="panel">
+      <h1><mark class="mint">Skills</mark></h1>
+      <div id="skillGroups"></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="panel">
+      <h1><mark class="blue">Experience</mark></h1>
+      <div class="timeline">
+        <article class="card">
+          <span class="date">07/2024 – 03/2026</span>
+          <h3>Order Management &amp; Sales Analyst <small>(Working Student)</small></h3>
+          <p class="org">J.F. Stanley &amp; Co. (Auto-Pyjama®), Hamburg</p>
+          <ul>
+            <li>Prepared invoices, verified customer data, payments and delivery dates.</li>
+            <li>Analysed ordering patterns, sales trends and revenue with <mark class="blue">Python, SQL and Power BI</mark> – found a clear <mark class="peach">seasonal peak from October to December</mark>, highest in November.</li>
+            <li>Tracked returns, prepared monthly stats and reported in weekly stakeholder meetings.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="date">10/2023 – 05/2024</span>
+          <h3>Scientific Assistant Data Analyst <small>(CC4E Project)</small></h3>
+          <p class="org">HAW Hamburg University of Applied Sciences</p>
+          <ul>
+            <li>Cleaned and validated household energy / sensor data; filled gaps via <mark class="mint">automated interpolation</mark>.</li>
+            <li>Removed outliers with IQR, quantile and gradient-based methods.</li>
+            <li>Compared forecasting models: <mark class="blue">ARIMA, ARIMAX, SBM, LSTM</mark> and other neural networks.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="date">10/2023 – 01/2024</span>
+          <h3>Tutor for Data Science at Socioeconomics</h3>
+          <p class="org">University of Hamburg</p>
+          <ul>
+            <li>Guided students in tutorials on coding, problem-solving and practical applications.</li>
+            <li>Helped develop tutorial guides, examples and supplementary materials.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="date">02/2022 – 08/2023</span>
+          <h3>Operation &amp; Inventory Management <small>(Working Student)</small></h3>
+          <p class="org">Flink (Grocery Shopping)</p>
+          <ul>
+            <li>Monitored daily inventory, resolved record discrepancies and prepared weekly / monthly performance reports.</li>
+            <li>Coordinated stock replenishment and helped roll out inventory strategies.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates" class="panel">
+      <h1><mark class="pink">Certificates</mark></h1>
+      <p class="hint">Open a category, then click a certificate name to see details.</p>
+      <div id="certGroups"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
