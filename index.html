@@ -169,6 +169,7 @@ showSection(location.hash.slice(1));
   var cv = document.getElementById("bg"), ctx = cv.getContext("2d");
   var W, H, dpr, nodes = [], mouse = {x:-999,y:-999};
   var COLORS = ["79,155,217","124,111,230","140,180,230","200,210,230"];
+  var LINK = 175, REPEL = 180, PUSH = 1.4, MAXV = 7;   /* radius, strength, top speed: raise PUSH to make dots flee harder */
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function resize(){
@@ -176,31 +177,39 @@ showSection(location.hash.slice(1));
     W = window.innerWidth; H = window.innerHeight;
     cv.width = W*dpr; cv.height = H*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n = Math.max(40, Math.min(110, Math.round(W*H/16000)));
+    var n = Math.max(60, Math.min(150, Math.round(W*H/9500)));   /* more dots = denser web */
     nodes = [];
     for(var i=0;i<n;i++){
-      nodes.push({x:Math.random()*W, y:Math.random()*H,
-        vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+      var bx=(Math.random()-.5)*.25, by=(Math.random()-.5)*.25;
+      nodes.push({x:Math.random()*W, y:Math.random()*H, bx:bx, by:by, vx:bx, vy:by,
         r:Math.random()*1.8+.8, c:COLORS[Math.floor(Math.random()*COLORS.length)]});
     }
   }
   function frame(){
     ctx.clearRect(0,0,W,H);
-    var i, j, a, b, dx, dy, d, link = 150;
+    var i, j, a, b, dx, dy, d, f, sp, link = LINK;
     for(i=0;i<nodes.length;i++){
       a = nodes[i];
       if(!still){
         a.x += a.vx; a.y += a.vy;
-        if(a.x<0||a.x>W) a.vx*=-1;
-        if(a.y<0||a.y>H) a.vy*=-1;
-        dx = a.x-mouse.x; dy = a.y-mouse.y; d = dx*dx+dy*dy;
-        if(d<14000){ a.x += dx*.002; a.y += dy*.002; }
+        if(a.x<0){a.x=0;a.vx=Math.abs(a.vx);} else if(a.x>W){a.x=W;a.vx=-Math.abs(a.vx);}
+        if(a.y<0){a.y=0;a.vy=Math.abs(a.vy);} else if(a.y>H){a.y=H;a.vy=-Math.abs(a.vy);}
+        // run away from the cursor
+        dx = a.x-mouse.x; dy = a.y-mouse.y; d = Math.sqrt(dx*dx+dy*dy);
+        if(d < REPEL && d > 0.1){
+          f = (1 - d/REPEL) * PUSH;
+          a.vx += (dx/d)*f; a.vy += (dy/d)*f;
+        }
+        // limit the speed, then slowly settle back to the normal drift
+        sp = Math.sqrt(a.vx*a.vx + a.vy*a.vy);
+        if(sp > MAXV){ a.vx *= MAXV/sp; a.vy *= MAXV/sp; }
+        a.vx += (a.bx - a.vx)*0.025; a.vy += (a.by - a.vy)*0.025;
       }
       for(j=i+1;j<nodes.length;j++){
         b = nodes[j]; dx = a.x-b.x; dy = a.y-b.y; d = Math.sqrt(dx*dx+dy*dy);
         if(d<link){
-          ctx.strokeStyle = "rgba(120,160,220,"+(0.22*(1-d/link))+")";
-          ctx.lineWidth = .7;
+          ctx.strokeStyle = "rgba(120,165,225,"+(0.42*(1-d/link))+")";
+          ctx.lineWidth = .8;
           ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
         }
       }
