@@ -16,6 +16,8 @@
   .cert>summary img.logo{width:22px;height:22px;border-radius:5px;background:#fff;object-fit:contain;flex-shrink:0}
   .cert-body{padding:.9rem 1.2rem 1.2rem}
   .meta{color:var(--muted);font-size:.9rem;margin-bottom:.6rem}
+  .cert-img{display:block;width:100%;max-width:380px;margin:.2rem 0 .9rem;border-radius:8px;border:1px solid var(--line2);box-shadow:0 2px 10px rgba(14,34,55,.12);background:#fff}
+  .cert-img-link{display:inline-block;line-height:0}
   .issuer{display:inline-flex;align-items:center;gap:.45rem;background:var(--sky);padding:.15rem .8rem .15rem .4rem;
     border-radius:8px;font-weight:600;color:var(--accent-ink);margin-right:.4rem}
   .issuer img{width:20px;height:20px;border-radius:5px;background:#fff;object-fit:contain}
@@ -109,9 +111,17 @@
       var body = mk("div","cert-body");
       body.appendChild(mk("p","meta", 'Issued by ' + issuerHTML(c[1])));
       body.appendChild(mk("p","", c[3]));
+      var url = "https://www.coursera.org/account/accomplishments/specialization/" + c[2];
+      var ia = mk("a","cert-img-link");
+      ia.href = url; ia.target = "_blank"; ia.rel = "noopener";
+      var im = mk("img","cert-img");
+      im.src = "images/certs/" + c[2] + ".jpg"; im.alt = c[0] + " certificate"; im.loading = "lazy";
+      im.onerror = function(){ ia.style.display = "none"; };
+      ia.appendChild(im);
+      body.appendChild(ia);
       body.appendChild(mk("a","link-btn","View certificate ↗"));
       var a = body.lastChild;
-      a.href = "https://www.coursera.org/account/accomplishments/specialization/" + c[2];
+      a.href = url;
       a.target = "_blank"; a.rel = "noopener";
       d.appendChild(body);
       list.appendChild(d);
