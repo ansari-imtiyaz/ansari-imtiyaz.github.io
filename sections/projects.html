@@ -1,5 +1,14 @@
 <!-- ===================== PROJECTS ===================== -->
 <style>
+  .pcat{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .pcat>summary{cursor:pointer;list-style:none;padding:1rem 1.4rem;font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:.8rem}
+  .pcat>summary::-webkit-details-marker{display:none}
+  .pcat>summary::after{content:"▾";margin-left:auto;color:var(--accent)}
+  .pcat[open]>summary::after{content:"▴"}
+  .pcat-count{font-weight:500;font-size:.8rem;background:var(--card);padding:.1rem .7rem;border-radius:8px;color:var(--muted)}
+  .pcat-note{margin:0;padding:0 1.4rem .4rem;color:var(--muted);font-size:.9rem}
+  .pcat-list{padding:.4rem 1rem 1rem}
+  .pcat-list .proj{background:var(--soft);border:1px solid var(--line2);box-shadow:none;margin:.6rem 0}
   .proj{margin:.9rem 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
   .proj>summary{cursor:pointer;list-style:none;padding:1.1rem 1.4rem;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.8rem}
   .proj>summary::-webkit-details-marker{display:none}
@@ -18,7 +27,7 @@
 </style>
 
 <h1><mark class="peach">Projects</mark></h1>
-<p class="hint">Click a project to see its description, images and GitHub link.</p>
+<p class="hint">Open a category, then click a project to see its description, images and GitHub link.</p>
 <div id="projList"></div>
 
 <script>
@@ -27,40 +36,62 @@
      github: link of the repository
      images: file names inside the folder  images/projects/              */
   var G = "https://github.com/ansari-imtiyaz";
-  var PROJECTS = [
-    { title:"Real-Time Traffic Monitoring", tags:["Data Streaming","Python","Visualisation"],
-      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
-      github:G+"/real-time-traffic-monitoring", images:["traffic-1.png","traffic-2.png"] },
-    { title:"Fleet Revenue and Capacity Controlling", tags:["Analytics","Controlling","Dashboard"],
-      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
-      github:G+"/fleet-revenue-capacity-controlling", images:["fleet-1.png"] },
-    { title:"Market Attention & Bitcoin Price Modelling", tags:["Time Series","Modelling","Python"],
-      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
-      github:G+"/bitcoin-price-modelling", images:["bitcoin-1.png"] },
-    { title:"Human Centric AI", tags:["AI","Machine Learning"],
-      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
-      github:G+"/human-centric-ai", images:["hcai-1.png"] },
-    { title:"Life Cycle of Inventory Management", tags:["Inventory","SQL","Analysis"],
-      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
-      github:G+"/inventory-life-cycle", images:["inventory-1.png"] },
-    { title:"Hormuz Trade Analytics", tags:["Trade Data","Analytics","Visualisation"],
-      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
-      github:G+"/hormuz-trade-analytics", images:["hormuz-1.png"] },
-    { title:"Churn Prediction", tags:["Machine Learning","Classification","Scikit-Learn"],
-      desc:"Add a short description here: the goal, your approach, the tools you used and the result.",
-      github:G+"/churn-prediction", images:["churn-1.png"] }
+  var D = "Add a short description here: the goal, your approach, the tools you used and the result.";
+  var CATS = [
+    { cat:"Data Analytics & Business Intelligence", note:"Analysis, controlling and dashboards on business, transport and trade data.", items:[
+      { title:"Rossmann Store Sales Analysis", tags:["SQL","Python","Streamlit","Power BI"],
+        desc:"What goes with higher daily sales at Rossmann stores, and where should promotions focus? I analysed 1,017,209 daily records from 1,115 stores (2013 to 2015), cleaned them to 844,338 open store-days, and used SQL, Python, an interactive dashboard and a Power BI report. Weekday sales were about 39% higher on promotion days.",
+        github:G+"/Rossmann_Store_Sales_Analysis", images:["rossmann-1.png"] },
+      { title:"Hormuz Trade Analytics", tags:["Python","SQL","Power BI","Streamlit"],
+        desc:"Should a ship pay the Strait of Hormuz toll or sail around? I cleaned 1,890 voyages in Python, queried them with SQL, tested a random forest model and built a Streamlit dashboard and a Power BI report. Going around was cheaper for every cargo type.",
+        github:G+"/Hormuz-Trade-Analytics", images:["hormuz-1.png"] },
+      { title:"Deutsche Bahn: Frankfurt to Munich Punctuality", tags:["Python","Streamlit","Public Data"],
+        desc:"A tool to help business travellers pick trains with fewer delays or cancellations. I analysed 21,831 ICE and IC departures from public Deutsche Bahn data. Trains leaving between 05:00 and 09:00 were late or cancelled 25.9% of the time, against 43.1% in the afternoon.",
+        github:G+"/Deutchbahn_Project", images:["bahn-1.png"] },
+      { title:"Fleet Revenue and Capacity Controlling", tags:["Analytics","Controlling","Dashboard"],
+        desc:D, github:"", images:["fleet-1.png"] },
+      { title:"Life Cycle of Inventory Management", tags:["Inventory","SQL","Analysis"],
+        desc:D, github:"", images:["inventory-1.png"] }
+    ]},
+    { cat:"Machine Learning, AI & Forecasting", note:"Predictive models, forecasting and human-centred AI.", items:[
+      { title:"Household Energy Consumption: Analysis and Forecast", tags:["Time Series","ARIMAX","LightGBM","LSTM"],
+        desc:"I cleaned 3.19 million heat meter readings from three district heating substations and forecast their heat demand up to 7 days ahead. ARIMAX, LightGBM and an LSTM were compared, with outdoor temperature as the main driver. The best models reached about 13.5% error for next-day forecasts.",
+        github:G+"/Household_Energy_Consuption_Analysis_Forecast", images:["energy-1.png"] },
+      { title:"Churn Prediction", tags:["Machine Learning","Classification","Python"],
+        desc:"Customer churn prediction project. " + "Add 2 to 3 more lines here: the data, the models you compared and the best result.",
+        github:G+"/Churn_Prediction", images:["churn-1.png"] },
+      { title:"Diabetes Risk Analyzer", tags:["Scikit-Learn","Streamlit","Calibration"],
+        desc:"A Streamlit app that predicts diabetes risk from clinical data (Pima Indians dataset). It compares Random Forest, Gradient Boosting and Logistic Regression with 5-fold cross-validation, picks the best by AUC and calibrates the probability into a Low, Moderate or High risk tier.",
+        github:G+"/diabetes_prediction", images:["diabetes-1.png"] },
+      { title:"Human Centric AI (University Project)", tags:["Django","Explainability","Active Learning"],
+        desc:"A Django web app with four parts: supervised learning on uploaded CSV files, explainability with PDP, ALE plots and counterfactuals, active learning for learning-to-defer on text data, and a proposed preference study on movie data.",
+        github:G+"/Human_Centric_AI_Uni-Project", images:["hcai-1.png"] },
+      { title:"Market Attention & Bitcoin Price Modelling", tags:["Time Series","Modelling","Python"],
+        desc:D, github:"", images:["bitcoin-1.png"] },
+      { title:"Data Mining Coursework (TUHH)", tags:["Data Mining","Python","Streamlit"],
+        desc:"Solutions to the eight exercise sheets of the Data Mining Lab at TUHH, using data such as UN data, market basket data, Hamburg open data and the UCI Air Quality dataset, with a Streamlit app to run them.",
+        github:G+"/Data_Mining_CourseWork_TUHH", images:["datamining-1.png"] }
+    ]},
+    { cat:"Data Engineering & Pipelines", note:"ETL pipelines and real-time data processing.", items:[
+      { title:"Clinical Registry ETL Pipeline", tags:["ETL","Data Quality","Reporting"],
+        desc:"An end-to-end ETL pipeline for multi-centre clinical registry data: harmonisation, quality control, statistical analysis and automated reporting. Built to simulate ERN RARE-LIVER and R-LIVER workflows.",
+        github:G+"/Clinical_Registry_ETL_Project", images:["clinical-1.png"] },
+      { title:"Real-Time Traffic Monitoring", tags:["Data Streaming","Python","Visualisation"],
+        desc:D, github:"", images:["traffic-1.png","traffic-2.png"] }
+    ]}
   ];
 
   function mk(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html) e.innerHTML=html; return e; }
 
-  var root = document.getElementById("projList");
-  PROJECTS.forEach(function(p){
+  var cs = getComputedStyle(document.documentElement);
+  var PASTEL = ["--sky","--mint","--peach","--lavender"].map(function(v){return cs.getPropertyValue(v).trim();});
+
+  function project(p){
     var d = mk("details","proj");
     d.appendChild(mk("summary","", p.title));
     var body = mk("div","proj-body");
     body.appendChild(mk("div","tags", p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")));
     body.appendChild(mk("p","", p.desc));
-
     var g = mk("div","gallery");
     p.images.forEach(function(f){
       var path = "images/projects/" + f;
@@ -69,12 +100,26 @@
       g.appendChild(i);
     });
     body.appendChild(g);
-
-    var a = mk("a","link-btn","View on GitHub ↗");
-    a.href = p.github; a.target = "_blank"; a.rel = "noopener";
-    body.appendChild(a);
-
+    if (p.github) {
+      var a = mk("a","link-btn","View on GitHub ↗");
+      a.href = p.github; a.target = "_blank"; a.rel = "noopener";
+      body.appendChild(a);
+    }
     d.appendChild(body);
+    return d;
+  }
+
+  var root = document.getElementById("projList");
+  CATS.forEach(function(c, idx){
+    var d = mk("details","pcat");
+    if (idx === 0) d.open = true;
+    var sm = mk("summary","", c.cat + ' <span class="pcat-count">' + c.items.length + (c.items.length===1?" project":" projects") + '</span>');
+    if (PASTEL[idx % PASTEL.length]) sm.style.background = "linear-gradient(90deg," + PASTEL[idx % PASTEL.length] + ",transparent)";
+    d.appendChild(sm);
+    if (c.note) d.appendChild(mk("p","pcat-note", c.note));
+    var list = mk("div","pcat-list");
+    c.items.forEach(function(p){ list.appendChild(project(p)); });
+    d.appendChild(list);
     root.appendChild(d);
   });
 })();
