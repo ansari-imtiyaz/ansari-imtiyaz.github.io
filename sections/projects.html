@@ -49,24 +49,13 @@
         desc:"A tool to help business travellers pick trains with fewer delays or cancellations. I analysed 21,831 ICE and IC departures from public Deutsche Bahn data. Trains leaving between 05:00 and 09:00 were late or cancelled 25.9% of the time, against 43.1% in the afternoon.",
         github:G+"/Deutchbahn_Project", images:["bahn-1.png","bahn-2.png","bahn-3.png","bahn-4.png"] }
     ]},
-    { cat:"Machine Learning, AI & Forecasting", note:"Predictive models, forecasting and human-centred AI.", items:[
+    { cat:"Energy Analytics & Forecasting", note:"Heat demand forecasting and low-carbon heat supply planning.", items:[
       { title:"Household Energy Consumption: Analysis and Forecast", tags:["Time Series","ARIMAX","LightGBM","LSTM"],
         desc:"I cleaned 3.19 million heat meter readings from three district heating substations and forecast their heat demand up to 7 days ahead. ARIMAX, LightGBM and an LSTM were compared, with outdoor temperature as the main driver. The best models reached about 13.5% error for next-day forecasts.",
-        github:G+"/Household_Energy_Consuption_Analysis_Forecast", images:["energy-1.png"] },
-      { title:"Churn Prediction", tags:["Machine Learning","Classification","Python"],
-        desc:"Customer churn prediction project. " + "Add 2 to 3 more lines here: the data, the models you compared and the best result.",
-        github:G+"/Churn_Prediction", images:["churn-1.png"] },
-      { title:"Diabetes Risk Analyzer", tags:["Scikit-Learn","Streamlit","Calibration"],
-        desc:"A Streamlit app that predicts diabetes risk from clinical data (Pima Indians dataset). It compares Random Forest, Gradient Boosting and Logistic Regression with 5-fold cross-validation, picks the best by AUC and calibrates the probability into a Low, Moderate or High risk tier.",
-        github:G+"/diabetes_prediction", images:["diabetes-1.png"] },
-      { title:"Human Centric AI (University Project)", tags:["Django","Explainability","Active Learning"],
-        desc:"A Django web app with four parts: supervised learning on uploaded CSV files, explainability with PDP, ALE plots and counterfactuals, active learning for learning-to-defer on text data, and a proposed preference study on movie data.",
-        github:G+"/Human_Centric_AI_Uni-Project", images:["hcai-1.png"] },
-      { title:"Market Attention & Bitcoin Price Modelling", tags:["Time Series","Modelling","Python"],
-        desc:D, github:"", images:["bitcoin-1.png"] },
-      { title:"Data Mining Coursework (TUHH)", tags:["Data Mining","Python","Streamlit"],
-        desc:"Solutions to the eight exercise sheets of the Data Mining Lab at TUHH, using data such as UN data, market basket data, Hamburg open data and the UCI Air Quality dataset, with a Streamlit app to run them.",
-        github:G+"/Data_Mining_CourseWork_TUHH", images:["datamining-1.png"] }
+        github:G+"/Household_Energy_Consuption_Analysis_Forecast", images:["energy-1.png","energy-2.png","energy-3.png","energy-4.png","energy-5.png"] },
+      { title:"Low-Carbon Heat Supply for a District Heating Substation", tags:["Optimisation","Python","Streamlit","Energy"],
+        desc:"Which mix of heat pump, gas boiler, electric heater, storage and solar covers the measured heat demand at the lowest cost, and how much CO2 does it save? An interactive dashboard lets you change gas, CO2 and electricity prices. For Substation 1 the cheapest mix costs 15% less than gas only and emits 38% less CO2.",
+        github:G+"/Low_Carbon_Heat_Supply", images:["lowcarbon-1.png","lowcarbon-2.png","lowcarbon-3.png","lowcarbon-4.png"] }
     ]},
     { cat:"Data Engineering & Pipelines", note:"ETL pipelines and real-time data processing.", items:[
       { title:"Clinical Registry ETL Pipeline", tags:["ETL","Data Quality","Reporting"],
